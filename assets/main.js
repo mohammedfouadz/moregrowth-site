@@ -170,6 +170,27 @@
   (function () {
     // Web3Forms access key (free, sends submissions to info@moregrowth.co). Empty = fall back to a pre-filled email.
     var FORM_KEY = '00d75d06-4b46-4b0f-b273-9262a13f2475';
+    // Our CRM's intake endpoint: each request also lands there as a lead with its campaign source.
+    var CRM_URL = 'https://crm.moregrowth.co/api/leads';
+    // First-touch attribution for this visit: UTM tags, landing page and referrer.
+    var attr = {};
+    try { attr = JSON.parse(sessionStorage.getItem('mg-attr') || 'null') || {}; } catch (e) {}
+    if (!attr.page) {
+      var qs = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) { var v = qs.get(k); if (v) attr[k] = v.slice(0, 120); });
+      if (!attr.utm_source && qs.get('gclid')) { attr.utm_source = 'google'; attr.utm_medium = 'cpc'; }
+      if (!attr.utm_source && qs.get('fbclid')) { attr.utm_source = 'meta'; }
+      if (!attr.utm_source && qs.get('li_fat_id')) { attr.utm_source = 'linkedin'; }
+      attr.page = location.origin + location.pathname;
+      if (document.referrer && document.referrer.indexOf(location.origin) !== 0) attr.referrer = document.referrer.slice(0, 300);
+      try { sessionStorage.setItem('mg-attr', JSON.stringify(attr)); } catch (e) {}
+    }
+    function toCrm(data) {
+      // Best effort: the email via Web3Forms stays the primary channel.
+      try {
+        fetch(CRM_URL, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, data, attr)) }).catch(function () {});
+      } catch (e) {}
+    }
     var links = document.querySelectorAll('[data-consult]');
     if (!links.length || typeof HTMLDialogElement !== 'function') return;
     var L = {
@@ -228,6 +249,7 @@
       if (form.botcheck.checked) return;
       err.hidden = true;
       var data = { name: form.name.value.trim(), email: form.email.value.trim(), company: form.company.value.trim(), phone: form.phone.value.trim(), interest: t[form.interest.value], message: form.message.value.trim(), page: location.href };
+      toCrm(data);
       if (!FORM_KEY) {
         var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
         location.href = 'mailto:info@moregrowth.co?subject=' + encodeURIComponent(t.subject + ': ' + data.company) + '&body=' + encodeURIComponent(body);
