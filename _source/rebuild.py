@@ -9,8 +9,9 @@ import re, pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GOAL = 24950
-RAISED = 0          # update as money comes in
-SUPPORTERS = 0
+RAISED = 10         # update as money comes in (Ko-fi)
+SUPPORTERS = 1
+SHOW_BAR = False    # turn on once the campaign reaches ~20%
 DONATE_URL = "https://ko-fi.com/moregrowth"   # Ko-fi page; empty = buttons fall back to email
 
 # (ar, en, amount for 3 months) — salaries/workspace from Mohammed, rest estimates
@@ -40,7 +41,7 @@ T = {
     sub="دُمّر مكتبنا ثلاث مرات. ولم يُدمَّر الفريق.",
     lead="مورجروث للحلول الرقمية شركة تسويق رقمي من غزة، وشريك معتمد من Google منذ 2020. نجمع 24,950 دولار لتغطية ثلاثة أشهر من التكاليف الجارية، حتى نعيد تشغيل فريقنا في غزة ونقف على أقدامنا من جديد.",
     cta="ادعم عودة الفريق", cta2="اقرأ قصتنا",
-    raised="جُمع حتى الآن", of="من هدف", supporters="داعمًا", soon="تنطلق الحملة قريبًا",
+    raised="جُمع حتى الآن", of="من هدف", supporters="داعمًا", soon="تنطلق الحملة قريبًا", count="عدد الداعمين حتى الآن:", goal="الهدف",
     photo_cap="مبنى مكتبنا في غزة بعد القصف",
     stats=[("15+", "موظفًا قبل الحرب، يعيلون عائلات كثيرة"), ("15", "عميلًا في السعودية وفلسطين والكويت والبحرين"), ("3", "مرات دُمّر فيها مكتبنا"), ("2020", "شريك معتمد من Google منذ")],
     story_k="قصتنا", story_h="من فريق يكبر إلى مكتب تحت الركام",
@@ -96,7 +97,7 @@ T = {
     sub="Our office was destroyed three times. Our team was not.",
     lead="MoreGrowth Digital Solutions is a digital marketing agency from Gaza and a Google Partner since 2020. We are raising $24,950 to cover three months of running costs, so we can restart our Gaza team and stand on our own feet again.",
     cta="Back our comeback", cta2="Read our story",
-    raised="raised so far", of="of", supporters="supporters", soon="Campaign opens soon",
+    raised="raised so far", of="of", supporters="supporters", soon="Campaign opens soon", count="Supporters so far:", goal="Goal",
     photo_cap="Our office building in Gaza after the strike",
     stats=[("15+", "people on our team before the war, supporting many families"), ("15", "clients in Saudi Arabia, Palestine, Kuwait and Bahrain"), ("3", "times our office was destroyed"), ("2020", "Google Partner since")],
     story_k="Our story", story_h="From a growing team to an office under rubble",
@@ -175,7 +176,13 @@ def body(lang, t):
     trust = "".join(f"<li>{x}</li>" for x in t["trust"])
     impact = "".join(f'<article class="rb-card rb-impact" data-reveal style="--d:{k*.08}s"><b>{n}</b><span class="rb-tag">{tag}</span><p>{p}</p></article>' for k, (n, tag, p) in enumerate(t["impact"]))
     faq = "".join(f"<details class=\"rb-faq\"><summary>{q}</summary><p>{ans}</p></details>" for q, ans in t["faq"])
-    meter_txt = f'<b>{money(RAISED, lang)}</b> {t["raised"]} · {t["of"]} {money(GOAL, lang)}' if RAISED else f'<b>{money(GOAL, lang)}</b> · {t["soon"]}'
+    if SHOW_BAR and RAISED:
+        meter_txt = f'<b>{money(RAISED, lang)}</b> {t["raised"]} · {t["of"]} {money(GOAL, lang)}'
+    elif SUPPORTERS:
+        meter_txt = f'{t["count"]} <b>{SUPPORTERS}</b> · {t["goal"]} <b>{money(GOAL, lang)}</b>'
+    else:
+        meter_txt = f'<b>{money(GOAL, lang)}</b> · {t["soon"]}'
+    bar = f'<div class="rb-meter-bar" role="img" aria-label="{RAISED} / {GOAL}"><i style="--w:{max(pct,1)}%"></i></div>' if SHOW_BAR else ''
     return f'''<main id="main" class="rb">
 <section class="rb-hero">
   <div class="wrap rb-hero-grid">
@@ -184,7 +191,7 @@ def body(lang, t):
       <h1>{t["h1"]}</h1>
       <p class="rb-hsub">{t["sub"]}</p>
       <p class="rb-lead">{t["lead"]}</p>
-      <div class="rb-meter" role="img" aria-label="{RAISED} / {GOAL}"><div class="rb-meter-bar"><i style="--w:{max(pct,1)}%"></i></div><p>{meter_txt}</p></div>
+      <div class="rb-meter">{bar}<p>{meter_txt}</p></div>
       <div class="rb-ctas"><a class="btn btn-primary" href="{give if DONATE_URL else '#support'}"{ext} data-rb-cta>{t["cta"]} {ARROW}</a><a class="btn btn-ghost" href="#story">{t["cta2"]}</a></div>
       {lock}
     </div>
@@ -195,16 +202,8 @@ def body(lang, t):
 <section class="wrap rb-sec" id="story">
   <p class="kicker">{t["story_k"]}</p><h2>{t["story_h"]}</h2>
   <div class="rb-story">{ch}</div>
-  {ph(t["ph_team"], cls="rb-wide")}
 </section>
 
-<section class="wrap rb-sec">
-  <p class="kicker">{t["ba_k"]}</p><h2>{t["ba_h"]}</h2>
-  <div class="rb-ba">
-    <div><span class="rb-ba-tag">{t["before"]}</span>{ph(t["ph_before"])}</div>
-    <div><span class="rb-ba-tag rb-after">{t["after"]}</span><figure class="rb-photo"><img src="{a}/rebuild/office-destroyed.jpg" alt="{t["photo_cap"]}" loading="lazy" width="1170" height="1560"></figure></div>
-  </div>
-</section>
 
 
 <section class="wrap rb-sec">
