@@ -45,9 +45,10 @@ T = {
 "ar": dict(
     tpl="privacy/index.html", out="rebuild/index.html", url="https://moregrowth.co/rebuild/",
     assets="../assets", locale="ar_AR", cur="عربي",
-    title="نعيد البناء | ادعم عودة فريق مورجروث في غزة",
-    desc="دُمّر مكتبنا في غزة ثلاث مرات. ساعدنا في تغطية ثلاثة أشهر من التكاليف الجارية لنعيد تشغيل فريقنا ونتوسع في المنطقة العربية.",
-    kicker="MOREGROWTH | نعيد البناء",
+    title="نعيد البناء لنُمكّن | ساعد فريق مورجروث في غزة على إعالة نفسه من جديد",
+    desc="لا نطلب منك أن تعيلنا، بل أن تساعدنا لنعود قادرين على إعالة أنفسنا. 6 أشخاص في غزة، 6 مصادر دخل، وفرصة جديدة للبدء.",
+    mani="لا نطلب منك أن تعيلنا، بل أن تساعدنا لنعود قادرين على إعالة أنفسنا.", mani_sub="6 أشخاص. 6 مصادر دخل. فرصة جديدة للبدء.",
+    kicker="MOREGROWTH | نعيد البناء لنُمكّن",
     h1="دُمّر مكتبنا ثلاث مرات،<br><span class=\"grad\">لكن أحلام فريقنا لم تُدمّر.</span>",
     sub="ساعدنا في إعادة 6 أشخاص في غزة إلى وظائفهم، واستعادة مصدر دخلهم وبناء مستقبلهم من جديد.",
     lead="مورجروث للحلول الرقمية شركة تسويق رقمي من غزة، وشريك معتمد من Google منذ 2020.",
@@ -119,9 +120,10 @@ T = {
 "en": dict(
     tpl="en/privacy/index.html", out="en/rebuild/index.html", url="https://moregrowth.co/en/rebuild/",
     assets="../../assets", locale="en_US", cur="EN",
-    title="Rebuild MoreGrowth | Help our Gaza team get back to work",
-    desc="Our office in Gaza was destroyed three times. Help us cover three months of running costs to restart our team and grow across the Arab region.",
-    kicker="MOREGROWTH | Rebuild",
+    title="Rebuild to Empower | Help our Gaza team support themselves again",
+    desc="We are not asking you to support us. We are asking you to help us support ourselves again. 6 people in Gaza, 6 incomes, one fresh start.",
+    mani="We are not asking you to support us. We are asking you to help us support ourselves again.", mani_sub="6 people. 6 incomes. One fresh start.",
+    kicker="MOREGROWTH | Rebuild to Empower",
     h1="Our office was destroyed three times,<br><span class=\"grad\">but our team's dreams were not.</span>",
     sub="Help us bring 6 people in Gaza back to their jobs, restore their income and rebuild their future.",
     lead="MoreGrowth Digital Solutions is a digital marketing agency from Gaza and a Google Partner since 2020.",
@@ -279,6 +281,12 @@ def body(lang, t):
     </div>
     <figure class="rb-hero-photo" data-reveal="zoom"><img src="{a}/rebuild/office-destroyed.jpg" alt="{t["photo_cap"]}" width="1170" height="1560"><figcaption>{t["photo_cap"]}</figcaption></figure>
   </div>
+</section>
+
+<section class="wrap rb-mani" data-reveal>
+  <blockquote><p>{t["mani"]}</p></blockquote>
+  <p class="rb-mani-sub">{t["mani_sub"]}</p>
+  <p class="rb-mani-tag" dir="ltr">MoreGrowth | Rebuild to Empower</p>
 </section>
 
 <section class="wrap rb-sec" id="story">

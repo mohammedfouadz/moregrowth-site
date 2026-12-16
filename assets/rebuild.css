@@ -169,3 +169,8 @@
 .rb-share .btn{padding:10px 16px;font-size:14px}
 .rb-ways-note{margin:20px 0 0;padding:14px 18px;border-inline-start:3px solid var(--green);color:var(--text);max-width:820px}
 @media (max-width:720px){.rb-ways{grid-template-columns:1fr}}
+.rb-mani{margin-top:clamp(40px,6vw,72px);padding:clamp(30px,5vw,56px) clamp(20px,5vw,64px);border-radius:calc(var(--radius) + 6px);border:1px solid var(--rb-border);background:var(--rb-glass,rgba(255,255,255,.6));backdrop-filter:blur(16px);text-align:center}
+.rb-mani blockquote{margin:0}
+.rb-mani blockquote p{margin:0 auto;max-width:900px;font-size:clamp(26px,3.6vw,46px);line-height:1.35;font-weight:700;color:var(--text)}
+.rb-mani-sub{margin:24px auto 0;padding-top:22px;border-top:1px solid var(--rb-border);max-width:900px;color:var(--muted);font-size:18px}
+.rb-mani-tag{margin:10px 0 0;font-size:14px;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
