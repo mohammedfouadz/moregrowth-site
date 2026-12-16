@@ -1,0 +1,40 @@
+{
+  "_readme": "Single source for the /rebuild campaign page (AR + EN). Edit the numbers here. raised, supporters and updated are read live by the page, so changing them here is enough for the counter. Everything else is baked into the HTML by: python3 _source/rebuild.py",
+  "currency": "USD",
+  "goal": 24950,
+  "raised": 10,
+  "supporters": 1,
+  "updated": "2026-12-16",
+  "donate_url": "https://ko-fi.com/moregrowth",
+  "default_amount": 25,
+  "tiers": [
+    {"amount": 5, "group": "individual", "ar": "خطوة صغيرة نحو إعادة البناء", "en": "A small step towards rebuilding"},
+    {"amount": 10, "group": "individual", "ar": "ما يعادل نصف يوم من راتب أحد أعضاء الفريق", "en": "About half a day of one team member's salary"},
+    {"amount": 25, "group": "individual", "ar": "مساهمة في استعادة مصدر دخل أحد أعضاء الفريق", "en": "Helps restore a team member's income"},
+    {"amount": 50, "group": "individual", "ar": "دعم تكاليف إعادة تشغيل الفريق", "en": "Supports the team's restart costs"},
+    {"amount": 100, "group": "individual", "ar": "ما يعادل تكلفة خمسة أيام من راتب أحد أعضاء الفريق", "en": "About five days of one team member's salary"},
+    {"amount": 300, "group": "individual", "ar": "ما يعادل تكلفة شهر من الأدوات والاشتراكات الرقمية", "en": "About one month of digital tools and subscriptions"},
+    {"amount": 600, "group": "sponsor", "ar": "ما يعادل راتب أحد أعضاء الفريق لمدة شهر", "en": "About one team member's salary for a month"},
+    {"amount": 1800, "group": "sponsor", "ar": "ما يعادل راتب أحد أعضاء الفريق لمدة ثلاثة أشهر", "en": "About one team member's salary for three months"},
+    {"amount": 3600, "group": "sponsor", "ar": "ما يعادل رواتب الفريق بالكامل لمدة شهر", "en": "About the whole team's salaries for a month"}
+  ],
+  "monthly_costs": [
+    {"key": "salaries", "amount": 3600, "ar": "رواتب أعضاء الفريق الستة", "en": "Salaries for the six team members"},
+    {"key": "workspace", "amount": 600, "ar": "مساحة العمل", "en": "Workspace"},
+    {"key": "tools", "amount": 300, "ar": "الأدوات والاشتراكات الرقمية", "en": "Digital tools and subscriptions"},
+    {"key": "services", "amount": 150, "ar": "الخدمات المحاسبية والمهنية", "en": "Accounting and professional services"},
+    {"key": "marketing", "amount": 1500, "ar": "التسويق واستقطاب العملاء", "en": "Marketing and client acquisition"}
+  ],
+  "revenue_target": 8000,
+  "milestones": [
+    {"pct": 25, "ar": "بدء إعادة تشغيل الفريق: رواتب الشهر الأول ومساحة العمل والأدوات.", "en": "Starting the team's restart: first-month salaries, workspace and tools."},
+    {"pct": 50, "ar": "الأجهزة الأساسية للفريق، وبدء استقطاب العملاء.", "en": "Core equipment for the team, and the start of client acquisition."},
+    {"pct": 75, "ar": "الشهر الثاني من التشغيل، وتسوية الأوراق القانونية.", "en": "A second month of operations, and putting the legal papers in order."},
+    {"pct": 100, "ar": "خطة إعادة التشغيل كاملة لمدة ثلاثة أشهر.", "en": "The full three-month restart plan."}
+  ],
+  "updates": [
+    {"date": "2026-12-16", "ar_title": "بدء استقبال المساهمات ووصول أول مساهمة", "en_title": "Contributions open, and the first one arrives",
+     "ar": "فتحنا صفحة MoreGrowth على Ko-fi لاستقبال المساهمات، ووصلتنا أول مساهمة في اليوم نفسه.", "en": "We opened MoreGrowth's Ko-fi page to receive contributions, and the first one arrived the same day.",
+     "image": "", "link": ""}
+  ]
+}
