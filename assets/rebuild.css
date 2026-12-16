@@ -130,3 +130,6 @@
 .rb-contact{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .rb-contact p{margin:6px 0 0;font-size:15px}
 .rb-contact .btn{min-width:240px;justify-content:center}
+.rb-mk{margin-top:20px}
+.rb-mk h4{margin:16px 0 6px;font-size:1rem}
+.rb-mk ul{margin:0;padding-inline-start:1.2em;display:grid;gap:6px}

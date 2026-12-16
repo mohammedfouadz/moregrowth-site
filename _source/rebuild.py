@@ -17,7 +17,7 @@ DONATE_URL = "https://ko-fi.com/moregrowth"   # Ko-fi page; empty = buttons fall
 # (ar, en, amount for 3 months) — salaries/workspace from Mohammed, rest estimates
 BUDGET = [
     ("رواتب فريق غزة (6 موظفين × 600 دولار شهريًا)", "Gaza team salaries (6 people × $600/month)", 10800),
-    ("التسويق وجلب العملاء (1,500 دولار شهريًا)", "Marketing to win new clients ($1,500/month)", 4500),
+    ("جلب عقود العملاء لضمان الرواتب بعد الحملة (1,500 دولار شهريًا)", "Winning client contracts to keep salaries going after the campaign ($1,500/month)", 4500),
     ("أجهزة بدل التي فُقدت", "Laptops and phones to replace what was lost", 5000),
     ("غرفة العمل في غزة (600 دولار شهريًا)", "Gaza workspace room ($600/month)", 1800),
     ("الأدوات والاشتراكات (300 دولار شهريًا)", "Software and subscriptions ($300/month)", 900),
@@ -69,8 +69,12 @@ T = {
     ],
     legal_h="ولنعمل بشكل قانوني سليم، نسوّي أوراقنا",
     legal=[("في فلسطين", ["تجديد السجل التجاري", "عضوية اتحاد شركات أنظمة المعلومات الفلسطيني (PITA)", "تخليص الضرائب المتراكمة"])],
+    mk_h="لماذا نخصص 4,500 دولار لجلب العملاء؟",
+    mk_p="التبرعات تغطي ثلاثة أشهر فقط، والعقود التجارية هي ما يضمن استمرار الرواتب بعدها. هذا المبلغ ليس للترويج لاسمنا، بل لاستقطاب عملاء يدفعون رواتب الفريق من دخل حقيقي، حتى لا نحتاج إلى حملة أخرى.",
+    mk_how_h="كيف نستقطب العملاء", mk_how=["تواصل مباشر مع الشركات في الخليج عبر LinkedIn والبريد، بعروض مخصصة لكل شركة.", "حملات إعلانية صغيرة ومستهدفة لأصحاب الشركات في السعودية وعُمان والخليج، نقيس فيها تكلفة كل طلب.", "منصات العمل الحر مثل Upwork، ودراسات حالة من نتائج عملائنا السابقين."],
+    mk_goal_h="النتيجة التي نستهدفها", mk_goal="بنهاية الأشهر الثلاثة: عقود شهرية لا تقل عن 3,600 دولار، وهي رواتب الفريق الستة، ليستمر الفريق دون تبرعات جديدة. وسننشر عدد العقود الموقعة في التقرير الشهري.",
     budget_k="أين تذهب الأموال", budget_h="24,950 دولار لثلاثة أشهر",
-    budget_p="الرواتب هي الجزء الأكبر من المبلغ، ويليها التسويق لجلب العملاء. الأرقام أدناه خطتنا الحالية، وسننشر ما يُصرف فعلًا كل شهر.",
+    budget_p="الرواتب هي الجزء الأكبر من المبلغ، ويليها جلب عقود العملاء. الأرقام أدناه خطتنا الحالية، وسننشر ما يُصرف فعلًا كل شهر.",
     total="المجموع", phases=[("المرحلة الأولى: 24,700 دولار", "الأجهزة، والأوراق القانونية، وأول ثلاثة أشهر من التشغيل."), ("المرحلة الثانية: 24,700 دولار", "الأشهر من الرابع إلى السادس، والتوسع في المنطقة.")],
     sup_k="كيف تشارك", sup_h="كل مساهمة تذهب إلى بند محدد",
     tiers=[("300$", "شهر من البرامج والأدوات"), ("600$", "راتب شهر لزميل في غزة"), ("3,600$", "شهر كامل من رواتب الفريق")],
@@ -126,7 +130,11 @@ T = {
     legal_h="And we put our legal house in order",
     legal=[("In Palestine", ["Renew our commercial registration", "Membership of PITA, the Palestinian IT Association", "Clear accumulated taxes"])],
     budget_k="Where the money goes", budget_h="$24,950 for three months",
-    budget_p="Salaries are the largest part of the total, followed by marketing to win clients. These figures are our current plan, and we will publish actual spending every month.",
+    mk_h="Why $4,500 for winning clients?",
+    mk_p="Donations cover three months. Client contracts are what keep salaries paid after that. This money is not for promoting our name: it goes to winning clients whose fees pay the team from real revenue, so we never need another campaign.",
+    mk_how_h="How we win clients", mk_how=["Direct outreach to companies in the Gulf through LinkedIn and email, with a tailored proposal for each.", "Small, targeted ad campaigns aimed at business owners in Saudi Arabia, Oman and the Gulf, measuring the cost of every lead.", "Freelance platforms such as Upwork, plus case studies from results we delivered for past clients."],
+    mk_goal_h="The result we are aiming for", mk_goal="By the end of the three months: at least $3,600 a month in client contracts, the cost of the six salaries, so the team carries on without new donations. We will publish the number of signed contracts in each monthly report.",
+    budget_p="Salaries are the largest part of the total, followed by winning client contracts. These figures are our current plan, and we will publish actual spending every month.",
     total="Total", phases=[("Phase 1: $24,700", "Equipment, legal papers and the first three months of operations."), ("Phase 2: $24,700", "Months four to six, and regional growth.")],
     sup_k="How to help", sup_h="Every contribution goes to a specific line",
     tiers=[("$300", "A month of software and tools"), ("$600", "One month's salary for a colleague in Gaza"), ("$3,600", "A full month of team salaries")],
@@ -220,6 +228,7 @@ def body(lang, t):
 <section class="wrap rb-sec" id="budget">
   <p class="kicker">{t["budget_k"]}</p><h2>{t["budget_h"]}</h2><p class="rb-sub">{t["budget_p"]}</p>
   <div class="rb-budget" data-reveal><ul>{rows}</ul><p class="rb-total"><span>{t["total"]}</span><b>{money(GOAL, lang)}</b></p></div>
+  <article class="rb-card rb-mk" data-reveal><h3>{t["mk_h"]}</h3><p>{t["mk_p"]}</p><h4>{t["mk_how_h"]}</h4><ul>{"".join(f"<li>{x}</li>" for x in t["mk_how"])}</ul><h4>{t["mk_goal_h"]}</h4><p>{t["mk_goal"]}</p></article>
 </section>
 
 <section class="wrap rb-sec" id="support">
