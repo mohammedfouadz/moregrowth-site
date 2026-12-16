@@ -14,6 +14,17 @@ SUPPORTERS = 1
 SHOW_BAR = False    # turn on once the campaign reaches ~20%
 DONATE_URL = "https://ko-fi.com/moregrowth"   # Ko-fi page; empty = buttons fall back to email
 
+# Team cards (names/roles from Mohammed 2026-12-16). photo: path under assets/rebuild/team/ or "".
+# bio_ar / bio_en: short story, filled in when Mohammed sends them.
+TEAM = [
+    dict(ar="أحمد حسونة", en="Ahmed Hassouna", role_ar="مصمم جرافيك", role_en="Graphic Designer", photo="", bio_ar="", bio_en=""),
+    dict(ar="إيمان الزعلان", en="Eman Alzaalan", role_ar="مديرة حسابات", role_en="Account Manager", photo="", bio_ar="", bio_en=""),
+    dict(ar="محمد فؤاد", en="Mohammed Fouad", role_ar="المدير التنفيذي", role_en="Chief Executive Officer", photo="", bio_ar="", bio_en=""),
+    dict(ar="بشرى أبو معيلق", en="Bushra Abu Mueileq", role_ar="متخصصة إعلانات ممولة", role_en="Paid Ads Specialist", photo="", bio_ar="", bio_en=""),
+    dict(ar="نهلة جعرور", en="Nahla Jarour", role_ar="متخصصة SEO", role_en="SEO Specialist", photo="", bio_ar="", bio_en=""),
+    dict(ar="محمد قاسم", en="Mohammed Qasem", role_ar="مطور برمجيات", role_en="Software Developer", photo="", bio_ar="", bio_en=""),
+]
+
 # (ar, en, amount for 3 months) — salaries/workspace from Mohammed, rest estimates
 BUDGET = [
     ("رواتب فريق غزة (6 موظفين × 600 دولار شهريًا)", "Gaza team salaries (6 people × $600/month)", 10800),
@@ -54,7 +65,7 @@ T = {
     ba_k="قبل وبعد", ba_h="المكتب الذي عملنا منه",
     before="قبل الحرب", after="بعد القصف", ph_before="صورة المكتب قبل الحرب (قريبًا)",
     tl=[("المرة الأولى", "التاريخ قريبًا"), ("المرة الثانية", "التاريخ قريبًا"), ("المرة الثالثة", "التاريخ قريبًا")],
-    team_k="الفريق", team_h="الوجوه التي ستعود إلى العمل", team_p="نشارك صور زملائنا بموافقتهم.", ph_member="زميل من الفريق",
+    team_k="الفريق", team_h="تعرّف على الأشخاص الذين ستساعدهم في العودة إلى العمل", team_p="خلف كل راتب في هذه الميزانية شخص وعائلة. هؤلاء زملاؤنا الذين يعودون إلى العمل بدعمك.", ph_member="زميل من الفريق",
     impact_k="مسؤوليتنا المجتمعية", impact_h="لم نكن شركة أرباح فقط",
     impact_p="جزء من عملنا كان دائمًا لمجتمعنا في غزة، وإعادة الفريق تعني عودة هذا الأثر أيضًا.",
     impact=[
@@ -114,7 +125,7 @@ T = {
     ba_k="Before and after", ba_h="The office we worked from",
     before="Before the war", after="After the strike", ph_before="Office before the war (coming soon)",
     tl=[("First time", "Date coming soon"), ("Second time", "Date coming soon"), ("Third time", "Date coming soon")],
-    team_k="The team", team_h="The people going back to work", team_p="We share our colleagues' photos with their consent.", ph_member="Team member",
+    team_k="The team", team_h="Meet the people you will help get back to work", team_p="Behind every salary in this budget is a person and a family. These are the colleagues returning to work with your support.", ph_member="Team member",
     impact_k="Social responsibility", impact_h="We were never only about profit",
     impact_p="Part of our work has always gone back to our community in Gaza. Bringing the team back brings that impact back too.",
     impact=[
@@ -173,7 +184,16 @@ def body(lang, t):
     stats = "".join(f'<div data-reveal style="--d:{i*.08}s"><b>{n}</b><span>{s}</span></div>' for i, (n, s) in enumerate(t["stats"]))
     ch = "".join(f'<div class="rb-ch" data-reveal><span class="rb-num">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(t["ch"]))
     tl = "".join(f'<li><b>{h}</b><span>{d}</span></li>' for h, d in t["tl"])
-    team = "".join(ph(t["ph_member"], ICON_USER, "rb-face") for _ in range(6))
+    def card(m):
+        nm = m["ar"] if lang == "ar" else m["en"]
+        role = m["role_ar"] if lang == "ar" else m["role_en"]
+        bio = m["bio_ar"] if lang == "ar" else m["bio_en"]
+        words = [w[2:] if w.startswith("ال") else w for w in nm.replace("أبو ", "").replace("Abu ", "").split()[:2]]
+        ini = (" " if lang == "ar" else "").join(w[0] for w in words)
+        pic = (f'<img src="{a}/rebuild/team/{m["photo"]}" alt="{nm}" loading="lazy" width="320" height="320">' if m["photo"]
+               else f'<span class="rb-ini" aria-hidden="true">{ini}</span>')
+        return f'<article class="rb-person" data-reveal><div class="rb-pic">{pic}</div><h3>{nm}</h3><p class="rb-role">{role}</p>{f"<p class=rb-bio>{bio}</p>" if bio else ""}</article>'
+    team = "".join(card(m) for m in TEAM)
     plan = "".join(f'<article class="rb-card{" rb-prio" if i == 0 else ""}" data-reveal style="--d:{i*.1}s"><span class="rb-tag">{tag}</span><h3>{h}</h3><p>{p}</p></article>' for i, (tag, h, p) in enumerate(t["plan"]))
     legal = "".join(f'<div class="rb-legal-col"><h4>{h}</h4><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for h, items in t["legal"])
     mx = max(b[2] for b in BUDGET)
@@ -210,6 +230,11 @@ def body(lang, t):
 <section class="wrap rb-sec" id="story">
   <p class="kicker">{t["story_k"]}</p><h2>{t["story_h"]}</h2>
   <div class="rb-story">{ch}</div>
+</section>
+
+<section class="wrap rb-sec" id="team">
+  <p class="kicker">{t["team_k"]}</p><h2>{t["team_h"]}</h2><p class="rb-sub">{t["team_p"]}</p>
+  <div class="rb-people">{team}</div>
 </section>
 
 
