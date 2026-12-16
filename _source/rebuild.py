@@ -47,11 +47,12 @@ T = {
     assets="../assets", locale="ar_AR", cur="عربي",
     title="نعيد البناء | ادعم عودة فريق مورجروث في غزة",
     desc="دُمّر مكتبنا في غزة ثلاث مرات. ساعدنا في تغطية ثلاثة أشهر من التكاليف الجارية لنعيد تشغيل فريقنا ونتوسع في المنطقة العربية.",
-    kicker="نعيد البناء",
-    h1="أعِد فريقنا في غزة إلى العمل،<br><span class=\"grad\">وادعم عائلاتهم من جديد.</span>",
-    sub="دُمّر مكتبنا ثلاث مرات. ولم يُدمَّر الفريق.",
-    lead="مورجروث للحلول الرقمية شركة تسويق رقمي من غزة، وشريك معتمد من Google منذ 2020. نجمع 24,950 دولار لتغطية ثلاثة أشهر من التكاليف الجارية، حتى نعيد تشغيل فريقنا في غزة ونقف على أقدامنا من جديد.",
-    cta="ادعم عودة الفريق", cta2="اقرأ قصتنا",
+    kicker="MOREGROWTH | نعيد البناء",
+    h1="دُمّر مكتبنا ثلاث مرات،<br><span class=\"grad\">لكن أحلام فريقنا لم تُدمّر.</span>",
+    sub="ساعدنا في إعادة 6 أشخاص في غزة إلى وظائفهم، واستعادة مصدر دخلهم وبناء مستقبلهم من جديد.",
+    lead="مورجروث للحلول الرقمية شركة تسويق رقمي من غزة، وشريك معتمد من Google منذ 2020.",
+    hstats=[("6", "فرص عمل"), ("90", "يومًا لإعادة التشغيل"), ("24,950$", "هدف الحملة")], every="كل مساهمة، مهما كان حجمها، تقرّبنا من العودة.",
+    cta="ساهم في عودتهم إلى العمل", cta2="اقرأ قصتنا",
     raised="جُمع حتى الآن", of="من هدف", supporters="داعمًا", soon="تنطلق الحملة قريبًا", count="عدد الداعمين حتى الآن:", goal="الهدف",
     photo_cap="مبنى مكتبنا في غزة بعد القصف",
     stats=[("15+", "موظفًا قبل الحرب، يعيلون عائلات كثيرة"), ("15", "عميلًا في السعودية وفلسطين والكويت والبحرين"), ("3", "مرات دُمّر فيها مكتبنا"), ("2020", "شريك معتمد من Google منذ")],
@@ -107,11 +108,12 @@ T = {
     assets="../../assets", locale="en_US", cur="EN",
     title="Rebuild MoreGrowth | Help our Gaza team get back to work",
     desc="Our office in Gaza was destroyed three times. Help us cover three months of running costs to restart our team and grow across the Arab region.",
-    kicker="Rebuild MoreGrowth",
-    h1="Bring our Gaza team back to work,<br><span class=\"grad\">and support their families again.</span>",
-    sub="Our office was destroyed three times. Our team was not.",
-    lead="MoreGrowth Digital Solutions is a digital marketing agency from Gaza and a Google Partner since 2020. We are raising $24,950 to cover three months of running costs, so we can restart our Gaza team and stand on our own feet again.",
-    cta="Back our comeback", cta2="Read our story",
+    kicker="MOREGROWTH | Rebuild",
+    h1="Our office was destroyed three times,<br><span class=\"grad\">but our team's dreams were not.</span>",
+    sub="Help us bring 6 people in Gaza back to their jobs, restore their income and rebuild their future.",
+    lead="MoreGrowth Digital Solutions is a digital marketing agency from Gaza and a Google Partner since 2020.",
+    hstats=[("6", "jobs"), ("90", "days to restart"), ("$24,950", "campaign goal")], every="Every contribution, whatever its size, brings us closer to coming back.",
+    cta="Help them get back to work", cta2="Read our story",
     raised="raised so far", of="of", supporters="supporters", soon="Campaign opens soon", count="Supporters so far:", goal="Goal",
     photo_cap="Our office building in Gaza after the strike",
     stats=[("15+", "people on our team before the war, supporting many families"), ("15", "clients in Saudi Arabia, Palestine, Kuwait and Bahrain"), ("3", "times our office was destroyed"), ("2020", "Google Partner since")],
@@ -207,9 +209,10 @@ def body(lang, t):
     if SHOW_BAR and RAISED:
         meter_txt = f'<b>{money(RAISED, lang)}</b> {t["raised"]} · {t["of"]} {money(GOAL, lang)}'
     elif SUPPORTERS:
-        meter_txt = f'{t["count"]} <b>{SUPPORTERS}</b> · {t["goal"]} <b>{money(GOAL, lang)}</b>'
+        meter_txt = f'{t["count"]} <b>{SUPPORTERS}</b>'
     else:
         meter_txt = f'<b>{money(GOAL, lang)}</b> · {t["soon"]}'
+    hstats = "".join(f'<div><b>{n}</b><span>{l}</span></div>' for n, l in t["hstats"])
     bar = f'<div class="rb-meter-bar" role="img" aria-label="{RAISED} / {GOAL}"><i style="--w:{max(pct,1)}%"></i></div>' if SHOW_BAR else ''
     return f'''<main id="main" class="rb">
 <section class="rb-hero">
@@ -219,8 +222,10 @@ def body(lang, t):
       <h1>{t["h1"]}</h1>
       <p class="rb-hsub">{t["sub"]}</p>
       <p class="rb-lead">{t["lead"]}</p>
+      <div class="rb-hstats">{hstats}</div>
       <div class="rb-meter">{bar}<p>{meter_txt}</p></div>
       <div class="rb-ctas"><a class="btn btn-primary" href="{give if DONATE_URL else '#support'}"{ext} data-rb-cta>{t["cta"]} {ARROW}</a><a class="btn btn-ghost" href="#story">{t["cta2"]}</a></div>
+      <p class="rb-every">{t["every"]}</p>
       {lock}
     </div>
     <figure class="rb-hero-photo" data-reveal="zoom"><img src="{a}/rebuild/office-destroyed.jpg" alt="{t["photo_cap"]}" width="1170" height="1560"><figcaption>{t["photo_cap"]}</figcaption></figure>
