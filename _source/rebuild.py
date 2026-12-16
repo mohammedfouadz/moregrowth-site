@@ -5,14 +5,15 @@ Writes /rebuild/index.html and /en/rebuild/index.html, reusing the head,
 header and footer of the privacy pages so the chrome stays identical.
 Edit the TEXT dicts and BUDGET below, then re-run.
 """
-import re, pathlib, html
+import re, pathlib, html, json, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GOAL = 24950
-RAISED = 10         # update as money comes in (Ko-fi)
-SUPPORTERS = 1
-SHOW_BAR = False    # turn on once the campaign reaches ~20%
-DONATE_URL = "https://ko-fi.com/moregrowth"   # Ko-fi page; empty = buttons fall back to email
+# All campaign numbers live in assets/rebuild/campaign.json (also read live by the page).
+DATA = json.loads((ROOT / "assets/rebuild/campaign.json").read_text(encoding="utf-8"))
+GOAL = DATA["goal"]
+RAISED = DATA["raised"]
+SUPPORTERS = DATA["supporters"]
+DONATE_URL = DATA["donate_url"]
 
 # Team cards (names/roles from Mohammed 2026-12-16). photo: path under assets/rebuild/team/ or "".
 # bio_ar / bio_en: short story, filled in when Mohammed sends them.
@@ -195,6 +196,136 @@ T = {
 }
 
 
+# ---- CRO additions (2026-12-17) ----
+T["ar"].update(
+    og_title="دُمّر مكتبنا ثلاث مرات، لكن أحلام فريقنا لم تُدمّر.",
+    og_desc="ساعد فريق MoreGrowth في غزة على العودة إلى العمل واستعادة مصادر دخله وبناء مستقبل مهني مستدام.",
+    p_raised="المبلغ المحصّل", p_left="المتبقي", p_goal="الهدف", p_sup="عدد الداعمين", p_pct="من الهدف",
+    p_upd="آخر تحديث للأرقام:", p_manual="تُحدَّث الأرقام يدويًا من حساب الحملة على Ko-fi.",
+    outbound="سيتم توجيهك إلى صفحة MoreGrowth على Ko-fi لإتمام مساهمتك.",
+    road=[("الشهر الأول | إعادة التشغيل", ["إعادة الفريق إلى العمل.", "تجهيز الأجهزة والمعدات.", "تفعيل الأدوات والاشتراكات اللازمة.", "استعادة التواصل مع العملاء السابقين.", "تجهيز خطة استقطاب العملاء."]),
+          ("الشهر الثاني | استعادة النشاط التجاري", ["بدء تنفيذ المشاريع الجديدة.", "تقديم العروض التجارية للعملاء المحتملين.", "تفعيل قنوات استقطاب العملاء.", "بناء قاعدة من العقود والإيرادات المتكررة."]),
+          ("الشهر الثالث | نحو الاستدامة", ["العمل على الوصول إلى مستهدف الإيرادات الشهرية.", "تقليل الاعتماد على التمويل الخارجي.", "تغطية أكبر قدر ممكن من التكاليف من الإيرادات التجارية.", "نشر تقرير يوضح النتائج المالية والتشغيلية."])],
+    road_note="هذه مستهدفات نعمل على تحقيقها، وليست نتائج مضمونة أو إنجازات تحققت بالفعل.",
+    road_close="هدفنا ليس الاستمرار في جمع التبرعات، بل الوصول إلى مرحلة يستطيع فيها الفريق الاستمرار من خلال عمله وإيراداته.",
+    sus_k="الاستدامة المالية", sus_h="ماذا بعد الأيام التسعين؟",
+    sus_p="بعد فترة إعادة التشغيل، يجب أن تغطي إيرادات الشركة تكاليفها الشهرية. هذه المستويات محسوبة من ميزانية الحملة نفسها:",
+    sus_levels=[("المستوى الأول: استدامة الرواتب", "تغطية رواتب أعضاء الفريق الستة.", ["salaries"]),
+                ("المستوى الثاني: الاستدامة التشغيلية الأساسية", "تغطية الرواتب ومساحة العمل والأدوات الرقمية والخدمات المهنية، دون ميزانية استقطاب العملاء.", ["salaries", "workspace", "tools", "services"]),
+                ("المستوى الثالث: الاستدامة والنمو", "تغطية التكاليف الشهرية كاملة، بما فيها ميزانية التسويق واستقطاب العملاء.", ["salaries", "workspace", "tools", "services", "marketing"])],
+    sus_month="شهريًا", sus_costs_h="التكاليف الشهرية المقدّرة", sus_total="إجمالي التكاليف الشهرية",
+    sus_target_h="المستهدف التجاري المقترح بعد إعادة التشغيل",
+    sus_target_p="مستهدف مقترح وليس إيرادًا مضمونًا. يهدف إلى تغطية التكاليف التشغيلية المقدّرة، وترك هامش للتكاليف المتغيرة والاحتياجات الطارئة والنمو التدريجي.",
+    sus_note="الوصول إلى نقطة التعادل الفعلية يعتمد أيضًا على تكاليف تنفيذ المشاريع وهوامش الربح والرسوم والضرائب.",
+    mk_goal="أن تصل الإيرادات بعد الأشهر الثلاثة إلى مستهدف تجاري مقترح قدره 8,000 دولار شهريًا، يغطي التكاليف الشهرية المقدّرة (انظر «ماذا بعد الأيام التسعين؟»). وسننشر عدد العقود الموقعة في التقرير الشهري.",
+    ms_k="أثر التمويل", ms_h="كل خطوة تقرّبنا من العودة",
+    ms_p="لا نحتاج إلى بلوغ الهدف كاملًا لنبدأ. التمويل الجزئي يمكن أن يساعد في بدء بعض مراحل إعادة التشغيل، وفق الإمكانيات والأولويات الفعلية:",
+    ms_note="الربط بين المحطات والبنود تقديري وفق أولويات الصرف الحالية، وقد يتغير بحسب الاحتياج الفعلي. الرواتب تبقى أولًا دائمًا.",
+    ms_now="نحن هنا",
+    sup_k="كيف تشارك", sup_h="كل مساهمة تصنع فرقًا",
+    sup_p="لا يوجد مبلغ صغير عندما نتشارك هدفًا كبيرًا. اختر المساهمة التي تناسبك وكن جزءًا من عودة فريقنا إلى العمل.",
+    g_ind="المساهمات الفردية", g_spon="الرعاية والدعم الكبير", custom="مبلغ آخر", custom_ph="اكتب المبلغ",
+    impact_lbl="الأثر التقريبي:", impact_custom="كل مبلغ يضاف إلى التمويل الإجمالي لإعادة التشغيل.",
+    give_cta="ساهم في إعادة البناء",
+    kofi_hint="Ko-fi لا تتيح تمرير المبلغ تلقائيًا، لذلك أدخل <b><bdi data-amt-echo>25$</bdi></b> في صفحة الدفع.",
+    tiers_note="الأثر الموضح تقديري بناءً على ميزانية الحملة، وتُجمع المساهمات ضمن التمويل الإجمالي وتُصرف بحسب أولويات إعادة التشغيل.",
+    upd_k="تحديثات الحملة", upd_h="رحلة العودة، خطوة بخطوة", upd_p="نسجّل هنا ما يحدث فعلًا: كل محطة تمويل، وكل خطوة في إعادة التشغيل، وكل تقرير مالي.", upd_more="التفاصيل",
+    trust_k="الشفافية", trust_h="ثقتكم مسؤوليتنا",
+    trust_p="نؤمن بأن كل شخص يساهم في عودتنا يستحق أن يعرف كيف تُستخدم مساهمته، وما الأثر الذي تساعد في تحقيقه. لذلك نسعى إلى مشاركة تقدمنا المالي والتشغيلي بوضوح وشفافية طوال رحلة إعادة البناء.",
+    trust_items=[("كيف تصل المساهمات", "عبر صفحة MoreGrowth على Ko-fi، وتصل إلى حساب PayPal الخاص بالشركة."),
+                 ("من يدير الأموال", "إدارة مورجروث للحلول الرقمية، من خلال الشركة المسجلة في سلطنة عُمان."),
+                 ("كيف تُخصَّص وتُصرف", "تُجمع المساهمات في تمويل واحد، وتُصرف على بنود الميزانية المعلنة في هذه الصفحة بحسب أولويات إعادة التشغيل، والرواتب أولًا."),
+                 ("رسوم الدفع", "لا تقتطع Ko-fi عمولة من المساهمات المباشرة، لكن PayPal أو مزود البطاقة يقتطع رسوم معالجة الدفع المعتادة."),
+                 ("توثيق المصروفات", "نحتفظ بفاتورة أو إيصال لكل مصروف، ونلخّص المصروفات بحسب البنود في التقرير الشهري."),
+                 ("نشر التحديثات", "تقرير شهري على هذه الصفحة، وتحديثات على صفحاتنا في LinkedIn وبقية الشبكات."),
+                 ("إن لم نبلغ الهدف كاملًا", "نبدأ بما يتوفر، ونحمي الرواتب أولًا، ونعيد ترتيب بقية البنود وفق الأولوية."),
+                 ("إن تجاوزنا الهدف", "نمدد فترة التشغيل بالمبلغ الإضافي، ونعلن ذلك في التحديث الشهري.")],
+    report_h="ما يتضمنه التحديث الشهري",
+    report=["إجمالي المساهمات المستلمة.", "المصروفات موزعة بحسب البنود.", "تقدم إعادة التشغيل.", "عدد أعضاء الفريق الذين عادوا إلى العمل.", "التقدم في استقطاب العملاء والمشاريع.", "التحديات والخطوات القادمة."],
+    faq_more=[
+        ("هل يمكنني المساهمة بمبلغ صغير؟", "نعم. لا يوجد مبلغ صغير، ويمكنك إدخال أي مبلغ تختاره في صفحة Ko-fi ضمن الحد الأدنى الذي تسمح به المنصة."),
+        ("هل يمكنني المساهمة دون إنشاء حساب على Ko-fi؟", "نعم، يمكنك الدفع عبر PayPal أو بطاقتك دون إنشاء حساب على Ko-fi."),
+        ("من الجهة التي تستقبل الأموال؟", "مورجروث للحلول الرقمية، من خلال الشركة المسجلة في سلطنة عُمان. تصل المساهمات عبر Ko-fi إلى حساب PayPal الخاص بالشركة."),
+        ("هل هذه حملة خيرية أم حملة دعم لإعادة تشغيل شركة؟", "هي حملة لدعم إعادة تشغيل شركة تجارية واستعادة فرص العمل لفريقها. نحن لسنا جمعية خيرية مسجلة."),
+        ("هل توجد رسوم على المساهمات؟", "لا تقتطع Ko-fi عمولة من المساهمات المباشرة، لكن PayPal أو مزود البطاقة يقتطع رسوم معالجة الدفع المعتادة."),
+        ("كيف سيتم استخدام مساهمتي؟", "تُجمع المساهمات في تمويل واحد يُصرف على بنود الميزانية المعلنة في هذه الصفحة، بحسب أولويات إعادة التشغيل والرواتب أولًا. الأثر المذكور بجانب كل مبلغ تقديري."),
+        ("كيف يمكنني متابعة تقدم الحملة؟", "من عداد التقدم وقسم «رحلة العودة» في هذه الصفحة، ومن التقرير الشهري وصفحاتنا على LinkedIn وبقية الشبكات (@moregrowthco)."),
+        ("ماذا سيحدث إذا لم تصل الحملة إلى هدفها المالي؟", "نبدأ بما يتوفر، ونحمي الرواتب أولًا، ونعيد ترتيب بقية البنود بحسب الأولوية، ونوضح ذلك في التحديث الشهري."),
+        ("ماذا سيحدث إذا تجاوزت الحملة هدفها المالي؟", "نمدد فترة التشغيل بالمبلغ الإضافي، ونعلن ذلك في التحديث الشهري."),
+        ("هل يمكنني دعم الفريق من خلال التعاقد على خدمات التسويق؟", "نعم، وهذا من أقوى أشكال الدعم. اطلب عرضًا من قسم «أربع طرق لتكون جزءًا من العودة»، أو راسلنا على info@moregrowth.co."),
+        ("كيف ستستمر الشركة بعد انتهاء الأشهر الثلاثة؟", "من إيرادات العقود التجارية. نستهدف إيرادات شهرية قدرها 8,000 دولار تغطي التكاليف الشهرية المقدّرة، والتفاصيل في قسم «ماذا بعد الأيام التسعين؟». هذا مستهدف وليس نتيجة مضمونة."),
+        ("هل يمكنني المساهمة بشكل شهري؟", "نعم، تتيح صفحة Ko-fi خيار جعل المساهمة شهرية عند الدفع."),
+        ("هل سأحصل على تأكيد أو إيصال للمساهمة؟", "يصلك تأكيد بالدفع على بريدك من Ko-fi وPayPal. هذا تأكيد دفع وليس إيصال تبرع خيري. الشركات التي تشتري خدمات مقدمًا تحصل على فاتورة."),
+    ],
+    sticky="ساهم الآن",
+    share_title="دُمّر مكتبنا ثلاث مرات، لكن أحلام فريقنا لم تُدمّر.",
+    share_txt="دُمّر مكتبنا ثلاث مرات، لكن أحلام فريقنا لم تُدمّر. ساعد فريق MoreGrowth في غزة على العودة إلى العمل واستعادة مصادر دخله:",
+)
+T["en"].update(
+    og_title="Our office was destroyed three times, but our team's dreams were not.",
+    og_desc="Help the MoreGrowth team in Gaza get back to work, restore their income and build a lasting professional future.",
+    p_raised="Raised", p_left="Remaining", p_goal="Goal", p_sup="Supporters", p_pct="of the goal",
+    p_upd="Figures last updated:", p_manual="Figures are updated by hand from the campaign's Ko-fi account.",
+    outbound="You will be taken to MoreGrowth's Ko-fi page to complete your contribution.",
+    road=[("Month 1 | Restart", ["Bring the team back to work.", "Set up devices and equipment.", "Activate the tools and subscriptions we need.", "Reconnect with past clients.", "Prepare the client-acquisition plan."]),
+          ("Month 2 | Restarting the business", ["Start delivering new projects.", "Send proposals to potential clients.", "Switch on client-acquisition channels.", "Build a base of contracts and recurring revenue."]),
+          ("Month 3 | Towards sustainability", ["Work towards the monthly revenue target.", "Reduce reliance on outside funding.", "Cover as much of our costs as possible from client revenue.", "Publish a report on financial and operational results."])],
+    road_note="These are targets we are working towards, not guaranteed results or things already achieved.",
+    road_close="Our goal is not to keep raising donations, but to reach the point where the team carries on through its own work and revenue.",
+    sus_k="Financial sustainability", sus_h="What happens after the 90 days?",
+    sus_p="After the restart period, company revenue has to cover monthly costs. These levels are worked out from the campaign budget itself:",
+    sus_levels=[("Level 1: Salary sustainability", "Covers the six team members' salaries.", ["salaries"]),
+                ("Level 2: Core operating sustainability", "Covers salaries, workspace, digital tools and professional services, without a client-acquisition budget.", ["salaries", "workspace", "tools", "services"]),
+                ("Level 3: Sustainability and growth", "Covers the full monthly costs, including marketing and client acquisition.", ["salaries", "workspace", "tools", "services", "marketing"])],
+    sus_month="a month", sus_costs_h="Estimated monthly costs", sus_total="Total monthly costs",
+    sus_target_h="Proposed revenue target after the restart",
+    sus_target_p="A proposed target, not guaranteed revenue. It aims to cover the estimated operating costs, with room for variable costs, emergencies and gradual growth.",
+    sus_note="Reaching true break-even also depends on project delivery costs, profit margins, fees and taxes.",
+    mk_goal="After the three months, revenue reaching a proposed target of $8,000 a month, covering the estimated monthly costs (see \"What happens after the 90 days?\"). We will publish the number of signed contracts in each monthly report.",
+    ms_k="Funding impact", ms_h="Every step brings us closer to coming back",
+    ms_p="We don't need the full goal to start. Partial funding can help us begin some stages of the restart, depending on what is actually available and our priorities:",
+    ms_note="The link between milestones and budget lines is an estimate based on current spending priorities, and may change with actual needs. Salaries always come first.",
+    ms_now="We are here",
+    sup_k="How to help", sup_h="Every contribution makes a difference",
+    sup_p="No amount is small when we share a big goal. Choose the contribution that suits you and be part of bringing our team back to work.",
+    g_ind="Individual contributions", g_spon="Sponsorship and larger support", custom="Other amount", custom_ph="Enter amount",
+    impact_lbl="Approximate impact:", impact_custom="Every amount adds to the overall restart funding.",
+    give_cta="Contribute to the rebuild",
+    kofi_hint="Ko-fi can't receive the amount automatically, so please enter <b><bdi data-amt-echo>$25</bdi></b> on the payment page.",
+    tiers_note="The impact shown is an estimate based on the campaign budget. Contributions are pooled into the overall funding and spent according to restart priorities.",
+    upd_k="Campaign updates", upd_h="Our journey back, step by step", upd_p="Here we record what actually happens: each funding milestone, each restart step, and each financial report.", upd_more="Details",
+    trust_k="Transparency", trust_h="Your trust is our responsibility",
+    trust_p="We believe everyone who helps us come back deserves to know how their contribution is used and what it helps achieve. So we share our financial and operational progress clearly throughout the rebuild.",
+    trust_items=[("How contributions arrive", "Through MoreGrowth's Ko-fi page, paid into the company's PayPal account."),
+                 ("Who manages the funds", "The management of MoreGrowth Digital Solutions, through the company registered in Oman."),
+                 ("How funds are allocated and spent", "Contributions are pooled and spent on the budget lines shown on this page according to restart priorities, salaries first."),
+                 ("Payment fees", "Ko-fi takes no commission on direct contributions, but PayPal or the card provider charges its usual processing fees."),
+                 ("Documenting spending", "We keep an invoice or receipt for every expense and summarise spending by budget line in the monthly report."),
+                 ("Publishing updates", "A monthly report on this page, plus updates on our LinkedIn and other social pages."),
+                 ("If we don't reach the full goal", "We start with what we have, protect salaries first, and reorder the other lines by priority."),
+                 ("If we exceed the goal", "We use the extra to extend the operating period, and say so in the monthly update.")],
+    report_h="What each monthly update includes",
+    report=["Total contributions received.", "Spending broken down by budget line.", "Progress on the restart.", "How many team members are back at work.", "Progress on winning clients and projects.", "Challenges and next steps."],
+    faq_more=[
+        ("Can I give a small amount?", "Yes. No amount is too small, and you can enter any amount on the Ko-fi page within the minimum the platform allows."),
+        ("Can I give without a Ko-fi account?", "Yes, you can pay with PayPal or a card without creating a Ko-fi account."),
+        ("Who receives the money?", "MoreGrowth Digital Solutions, through the company registered in Oman. Contributions arrive via Ko-fi in the company's PayPal account."),
+        ("Is this a charity appeal or support for restarting a company?", "It supports restarting a commercial company and bringing back jobs for its team. We are not a registered charity."),
+        ("Are there fees on contributions?", "Ko-fi takes no commission on direct contributions, but PayPal or the card provider charges its usual processing fees."),
+        ("How will my contribution be used?", "Contributions are pooled and spent on the budget lines shown on this page, according to restart priorities and salaries first. The impact shown next to each amount is an estimate."),
+        ("How can I follow the campaign's progress?", "Through the progress counter and the \"Our journey back\" section on this page, the monthly report, and our LinkedIn and other social pages (@moregrowthco)."),
+        ("What happens if the campaign doesn't reach its goal?", "We start with what we have, protect salaries first, reorder the other lines by priority, and explain it in the monthly update."),
+        ("What happens if the campaign exceeds its goal?", "We use the extra to extend the operating period, and say so in the monthly update."),
+        ("Can I support the team by hiring them for marketing?", "Yes, and it is one of the strongest ways to help. Request a proposal in the \"Four ways\" section, or email info@moregrowth.co."),
+        ("How will the company carry on after the three months?", "From client revenue. We are aiming for $8,000 a month, enough to cover estimated monthly costs; see \"What happens after the 90 days?\". This is a target, not a guaranteed result."),
+        ("Can I give monthly?", "Yes, the Ko-fi page lets you make your contribution monthly at checkout."),
+        ("Will I get a confirmation or receipt?", "Ko-fi and PayPal email you a payment confirmation. It is a payment confirmation, not a charitable donation receipt. Companies that prepay for services receive an invoice."),
+    ],
+    sticky="Contribute now",
+    share_title="Our office was destroyed three times, but our team's dreams were not.",
+    share_txt="Our office was destroyed three times, but our team's dreams were not. Help the MoreGrowth team in Gaza get back to work and restore their income:",
+)
+
 WAYS_ICONS = {
     "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
     "brief": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
@@ -207,7 +338,19 @@ def ph(label, icon=ICON_IMG, cls=""):
 
 
 def money(n, lang):
-    return f"${n:,}" if lang == "en" else f"{n:,}$"
+    v = f"{n:,.2f}" if isinstance(n, float) and n % 1 else f"{int(n):,}"
+    return f"${v}" if lang == "en" else f"{v}$"
+
+
+def pct_txt(raised, goal):
+    x = raised * 100 / goal
+    return f"{x:.0f}%" if x >= 10 or x == 0 else (f"{x:.1f}%" if x >= 1 else f"{x:.2f}%")
+
+
+def fmt_date(iso, lang):
+    d = datetime.date.fromisoformat(iso)
+    ar_m = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    return f"{d.day} {ar_m[d.month-1]} {d.year}" if lang == "ar" else d.strftime("%-d %B %Y")
 
 
 def body(lang, t):
@@ -239,34 +382,85 @@ def body(lang, t):
     i = 0 if lang == "ar" else 1
     rows = "".join(f'<li><span class="rb-b-l">{b[i]}</span><span class="rb-b-bar"><i style="--w:{b[2]*100/mx:.1f}%"></i></span><span class="rb-b-v">{money(b[2], lang)}</span></li>' for b in BUDGET)
     phases = "".join(f'<div><b>{h}</b><p>{p}</p></div>' for h, p in t["phases"])
-    tiers = "".join(f'<a class="rb-tier" href="{give}"{ext} data-reveal style="--d:{k*.08}s"><b>{v}</b><span>{d}</span></a>' for k, (v, d) in enumerate(t["tiers"]))
     trust = "".join(f"<li>{x}</li>" for x in t["trust"])
     impact = "".join(f'<article class="rb-card rb-impact" data-reveal style="--d:{k*.08}s"><b>{n}</b><span class="rb-tag">{tag}</span><p>{p}</p></article>' for k, (n, tag, p) in enumerate(t["impact"]))
-    faq = "".join(f"<details class=\"rb-faq\"><summary>{q}</summary><p>{ans}</p></details>" for q, ans in t["faq"])
-    if SHOW_BAR and RAISED:
-        meter_txt = f'<b>{money(RAISED, lang)}</b> {t["raised"]} · {t["of"]} {money(GOAL, lang)}'
-    elif SUPPORTERS:
-        meter_txt = f'{t["count"]} <b>{SUPPORTERS}</b>'
-    else:
-        meter_txt = f'<b>{money(GOAL, lang)}</b> · {t["soon"]}'
     hstats = "".join(f'<div><b>{n}</b><span>{l}</span></div>' for n, l in t["hstats"])
     import urllib.parse as up
     share_u = t["url"]
+    su = up.quote(share_u)
     st = up.quote(t["share_txt"] + " " + share_u)
-    share_btns = (f'<div class="rb-share"><a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url={up.quote(share_u)}" target="_blank" rel="noopener">LinkedIn</a>'
-                  f'<a class="btn btn-ghost" href="https://wa.me/?text={st}" target="_blank" rel="noopener">WhatsApp</a>'
-                  f'<a class="btn btn-ghost" href="https://x.com/intent/post?text={st}" target="_blank" rel="noopener">X</a>'
-                  f'<button class="btn btn-ghost" type="button" data-copy="{share_u}" data-done="{t["copied"]}">{t["copy"]}</button></div>')
+    sx = up.quote(t["share_txt"])
+    sb = [("whatsapp", "WhatsApp", f"https://wa.me/?text={st}"), ("linkedin", "LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={su}"),
+          ("x", "X", f"https://x.com/intent/post?text={sx}&url={su}"), ("facebook", "Facebook", f"https://www.facebook.com/sharer/sharer.php?u={su}"),
+          ("telegram", "Telegram", f"https://t.me/share/url?url={su}&text={sx}")]
+    share_btns = ('<div class="rb-share">' + "".join(f'<a class="btn btn-ghost" href="{h}" target="_blank" rel="noopener" data-share="{k}">{n}</a>' for k, n, h in sb)
+                  + f'<button class="btn btn-ghost" type="button" data-copy="{share_u}" data-done="{t["copied"]}" data-share="copy_link">{t["copy"]}</button></div>')
     hrefs = {"give": (give, ext), "project": (f'mailto:info@moregrowth.co?subject={html.escape(t["proj_subj"])}', ""),
              "sponsor": (f'mailto:info@moregrowth.co?subject={html.escape(t["spon_subj"])}', "")}
     def way(k, w):
         ic, h, d, who, btn, kind = w
         dc = f' data-consult="{kind}"' if kind in ("project", "sponsor") else ""
         dc = dc.replace('"project"', '"proposal"')
-        act = share_btns if kind == "share" else f'<a class="btn {"btn-primary" if kind == "give" else "btn-ghost"}" href="{hrefs[kind][0]}"{hrefs[kind][1]}{dc}>{btn} {ARROW}</a>'
+        act = share_btns if kind == "share" else f'<a class="btn {"btn-primary" if kind == "give" else "btn-ghost"}" href="{"#support" if kind == "give" else hrefs[kind][0]}"{"" if kind == "give" else hrefs[kind][1]}{dc} data-loc="ways_{kind}">{btn} {ARROW}</a>'
         return f'<article class="rb-card rb-way" data-reveal style="--d:{k*.08}s"><svg class="rb-way-ic" viewBox="0 0 24 24" aria-hidden="true">{WAYS_ICONS[ic]}</svg><h3>{h}</h3><p>{d}</p><span class="rb-who">{who}</span>{act}</article>'
     ways = "".join(way(k, w) for k, w in enumerate(t["ways"]))
-    bar = f'<div class="rb-meter-bar" role="img" aria-label="{RAISED} / {GOAL}"><i style="--w:{max(pct,1)}%"></i></div>' if SHOW_BAR else ''
+    L = "ar" if lang == "ar" else "en"
+    left = max(GOAL - RAISED, 0)
+    kofi = f'href="{give}"{ext}'
+    progress = (f'<div class="rb-prog" data-prog data-lang="{lang}">'
+                f'<div class="rb-prog-top"><div><span>{t["p_raised"]}</span><b data-p="raised">{money(RAISED, lang)}</b></div>'
+                f'<div><span>{t["p_goal"]}</span><b>{money(GOAL, lang)}</b></div></div>'
+                f'<div class="rb-meter-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{GOAL}" aria-valuenow="{RAISED}" aria-label="{t["p_raised"]}"><i data-p="bar" style="--w:{min(RAISED*100/GOAL,100):.3f}%"></i></div>'
+                f'<ul class="rb-prog-stats"><li><b data-p="pct">{pct_txt(RAISED, GOAL)}</b><span>{t["p_pct"]}</span></li>'
+                f'<li><b data-p="left">{money(left, lang)}</b><span>{t["p_left"]}</span></li>'
+                f'<li><b data-p="sup">{SUPPORTERS}</b><span>{t["p_sup"]}</span></li></ul>'
+                f'<p class="rb-prog-upd">{t["p_upd"]} <time data-p="upd" datetime="{DATA["updated"]}">{fmt_date(DATA["updated"], lang)}</time>. {t["p_manual"]}</p></div>')
+    road = "".join(f'<li data-reveal style="--d:{k*.08}s"><span class="rb-road-n">{k+1}</span><div><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></li>' for k, (h, items) in enumerate(t["road"]))
+    road += f'<li class="rb-road-goal" data-reveal><span class="rb-road-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span><div><h3>{t["road_goal_h"]}</h3><p>{t["road_goal"]}</p></div></li>'
+    costs = {c["key"]: c for c in DATA["monthly_costs"]}
+    total_m = sum(c["amount"] for c in DATA["monthly_costs"])
+    tgt = DATA["revenue_target"]
+    lv = ""
+    for k, (h, d, keys) in enumerate(t["sus_levels"]):
+        amt = sum(costs[x]["amount"] for x in keys)
+        lv += f'<article class="rb-card rb-lvl" data-reveal style="--d:{k*.08}s"><span class="rb-tag">{k+1}</span><h3>{h}</h3><b class="rb-lvl-v">{money(amt, lang)} <small>{t["sus_month"]}</small></b><div class="rb-lvl-bar"><i style="--w:{amt*100/tgt:.1f}%"></i></div><p>{d}</p></article>'
+    cost_rows = "".join(f'<li><span>{c[L]}</span><b>{money(c["amount"], lang)}</b></li>' for c in DATA["monthly_costs"])
+    sustain = (f'<div class="rb-lvls">{lv}</div>'
+               f'<div class="rb-sus-grid"><div class="rb-card rb-costs" data-reveal><h3>{t["sus_costs_h"]}</h3><ul>{cost_rows}</ul><p class="rb-total"><span>{t["sus_total"]}</span><b>{money(total_m, lang)}</b></p></div>'
+               f'<div class="rb-card rb-target" data-reveal><span class="rb-tag">{t["sus_target_h"]}</span><b class="rb-target-v">{money(tgt, lang)} <small>{t["sus_month"]}</small></b><div class="rb-lvl-bar"><i style="--w:100%"></i></div><p>{t["sus_target_p"]}</p></div></div>'
+               f'<p class="rb-fine">{t["sus_note"]}</p>')
+    ms = ""
+    for k, m in enumerate(DATA["milestones"]):
+        amt = GOAL * m["pct"] / 100
+        amt = int(amt) if amt == int(amt) else round(amt, 2)
+        ms += f'<li class="rb-ms" data-ms="{m["pct"]}" data-reveal style="--d:{k*.08}s"><span class="rb-ms-dot">{m["pct"]}%</span><b>{money(amt, lang)}</b><p>{m[L]}</p></li>'
+    milestones = (f'<div class="rb-ms-track"><div class="rb-meter-bar"><i data-p="bar" style="--w:{min(RAISED*100/GOAL,100):.3f}%"></i></div></div>'
+                  f'<ol class="rb-ms-list">{ms}</ol><p class="rb-fine">{t["ms_note"]}</p>')
+    def tier(x):
+        amt = x["amount"]; lab = money(amt, lang)
+        chk = " checked" if amt == DATA["default_amount"] else ""
+        return (f'<label class="rb-amt"><input type="radio" name="amt" value="{amt}" data-impact="{html.escape(x[L])}"{chk}>'
+                f'<span><b>{lab}</b><small>{x[L]}</small></span></label>')
+    ind = "".join(tier(x) for x in DATA["tiers"] if x["group"] == "individual")
+    spn = "".join(tier(x) for x in DATA["tiers"] if x["group"] == "sponsor")
+    d0 = next(x for x in DATA["tiers"] if x["amount"] == DATA["default_amount"])
+    picker = (f'<form class="rb-pick" data-pick data-lang="{lang}" onsubmit="return false">'
+              f'<fieldset><legend>{t["g_ind"]}</legend><div class="rb-amts">{ind}</div></fieldset>'
+              f'<fieldset><legend>{t["g_spon"]}</legend><div class="rb-amts rb-amts-3">{spn}'
+              f'<label class="rb-amt rb-amt-custom"><input type="radio" name="amt" value="custom" data-impact="{html.escape(t["impact_custom"])}"><span><b>{t["custom"]}</b>'
+              f'<span class="rb-cur"><input type="number" inputmode="decimal" min="1" step="1" name="custom" placeholder="{t["custom_ph"]}" aria-label="{t["custom"]}"></span></span></label></div></fieldset>'
+              f'<div class="rb-pick-out"><p class="rb-impact-line" aria-live="polite"><span>{t["impact_lbl"]}</span> <b data-impact-out>{d0[L]}</b></p>'
+              f'<a class="btn btn-primary rb-pick-go" {kofi} data-loc="amount_picker" data-rb-cta>{t["give_cta"]} {ARROW}</a>'
+              f'<p class="rb-out-note">{t["kofi_hint"]}<br>{t["outbound"]}</p></div>'
+              f'<p class="rb-fine">{t["tiers_note"]}</p></form>')
+    def upd(u):
+        img = f'<img src="{a}/rebuild/updates/{u["image"]}" alt="" loading="lazy">' if u.get("image") else ""
+        lk = f' <a href="{u["link"]}" target="_blank" rel="noopener">{t["upd_more"]} ↗</a>' if u.get("link") else ""
+        return f'<li data-reveal><time datetime="{u["date"]}">{fmt_date(u["date"], lang)}</time><h3>{u[L + "_title"]}</h3><p>{u[L]}{lk}</p>{img}</li>'
+    updates = "".join(upd(u) for u in sorted(DATA["updates"], key=lambda u: u["date"], reverse=True))
+    trust_items = "".join(f'<li><h3>{h}</h3><p>{d}</p></li>' for h, d in t["trust_items"])
+    report = "".join(f"<li>{x}</li>" for x in t["report"])
+    faq = "".join(f"<details class=\"rb-faq\"><summary>{q}</summary><p>{ans}</p></details>" for q, ans in t["faq"] + t["faq_more"])
     return f'''<main id="main" class="rb">
 <section class="rb-hero">
   <div class="wrap rb-hero-grid">
@@ -276,8 +470,8 @@ def body(lang, t):
       <p class="rb-hsub">{t["sub"]}</p>
       <p class="rb-lead">{t["lead"]}</p>
       <div class="rb-hstats">{hstats}</div>
-      <div class="rb-meter">{bar}<p>{meter_txt}</p></div>
-      <div class="rb-ctas"><a class="btn btn-primary" href="{give if DONATE_URL else '#support'}"{ext} data-rb-cta>{t["cta"]} {ARROW}</a><a class="btn btn-ghost" href="#story">{t["cta2"]}</a></div>
+      {progress}
+      <div class="rb-ctas"><a class="btn btn-primary" href="#support" data-loc="hero" data-rb-cta>{t["cta"]} {ARROW}</a><a class="btn btn-ghost" href="#story">{t["cta2"]}</a></div>
       <p class="rb-every">{t["every"]}</p>
       {lock}
     </div>
@@ -317,12 +511,24 @@ def body(lang, t):
 <section class="wrap rb-sec" id="roadmap">
   <p class="kicker">{t["road_k"]}</p><h2>{t["road_h"]}</h2><p class="rb-sub">{t["road_p"]}</p>
   <ol class="rb-road">{road}</ol>
+  <p class="rb-fine">{t["road_note"]}</p>
+  <blockquote class="rb-close" data-reveal><p>{t["road_close"]}</p></blockquote>
+</section>
+
+<section class="wrap rb-sec" id="sustain">
+  <p class="kicker">{t["sus_k"]}</p><h2>{t["sus_h"]}</h2><p class="rb-sub">{t["sus_p"]}</p>
+  {sustain}
 </section>
 
 <section class="wrap rb-sec" id="budget">
   <p class="kicker">{t["budget_k"]}</p><h2>{t["budget_h"]}</h2><p class="rb-sub">{t["budget_p"]}</p>
   <div class="rb-budget" data-reveal><ul>{rows}</ul><p class="rb-total"><span>{t["total"]}</span><b>{money(GOAL, lang)}</b></p></div>
   <article class="rb-card rb-mk" data-reveal><h3>{t["mk_h"]}</h3><p>{t["mk_p"]}</p><h4>{t["mk_how_h"]}</h4><ul>{"".join(f"<li>{x}</li>" for x in t["mk_how"])}</ul><h4>{t["mk_goal_h"]}</h4><p>{t["mk_goal"]}</p></article>
+</section>
+
+<section class="wrap rb-sec" id="milestones">
+  <p class="kicker">{t["ms_k"]}</p><h2>{t["ms_h"]}</h2><p class="rb-sub">{t["ms_p"]}</p>
+  {milestones}
 </section>
 
 <section class="wrap rb-sec" id="ways">
@@ -332,22 +538,28 @@ def body(lang, t):
 </section>
 
 <section class="wrap rb-sec" id="support">
-  <p class="kicker">{t["sup_k"]}</p><h2>{t["sup_h"]}</h2>
-  <div class="rb-tiers">{tiers}</div>
-  <p class="rb-any">{t["any_amt"]}</p>
+  <p class="kicker">{t["sup_k"]}</p><h2>{t["sup_h"]}</h2><p class="rb-sub">{t["sup_p"]}</p>
+  {picker}
   <div class="rb-give">
-    <div class="rb-card"><h3>{t["methods_h"]}</h3><p>{t["methods_p"]}</p><a class="btn btn-primary" href="{give}"{ext} data-rb-cta>{give_btn} {ARROW}</a></div>
+    <div class="rb-card"><h3>{t["methods_h"]}</h3><p>{t["methods_p"]}</p><a class="btn btn-primary" href="{give}"{ext} data-loc="give_card" data-rb-cta>{give_btn} {ARROW}</a><p class="rb-out-note">{t["outbound"]}</p></div>
     <div class="rb-card"><h3>{t["biz_h"]}</h3><p>{t["biz_p"]}</p><div class="rb-contact"><a class="btn btn-ghost" href="{mail}">info@moregrowth.co</a><p>{t["wa_note"]}</p><a class="btn btn-ghost" href="https://wa.me/970592200373" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span dir="ltr">+970 59 220 0373</span></a></div></div>
   </div>
 </section>
 
-<section class="wrap rb-sec">
-  <p class="kicker">{t["trust_k"]}</p><h2>{t["trust_h"]}</h2>
-  <div class="rb-trust"><ul>{trust}</ul><a class="rb-partner" href="https://www.google.com/partners/agency?id=5882315022" target="_blank" rel="noopener">{t["partner_link"]} ↗</a></div>
+<section class="wrap rb-sec" id="updates">
+  <p class="kicker">{t["upd_k"]}</p><h2>{t["upd_h"]}</h2><p class="rb-sub">{t["upd_p"]}</p>
+  <ol class="rb-updates">{updates}</ol>
+</section>
+
+<section class="wrap rb-sec" id="trust">
+  <p class="kicker">{t["trust_k"]}</p><h2>{t["trust_h"]}</h2><p class="rb-sub">{t["trust_p"]}</p>
+  <ul class="rb-trust-grid">{trust_items}</ul>
+  <div class="rb-trust"><h3>{t["report_h"]}</h3><ul>{report}</ul><ul>{trust}</ul><a class="rb-partner" href="https://www.google.com/partners/agency?id=5882315022" target="_blank" rel="noopener">{t["partner_link"]} ↗</a></div>
   <h3 class="rb-faq-h">{t["faq_h"]}</h3>{faq}
   <div class="rb-sign"><p>{t["sign_p"]}</p><b>{t["sign"]}</b></div>
 </section>
-<script>document.querySelectorAll('[data-copy]').forEach(function(b){{b.addEventListener('click',function(){{var l=b.textContent;try{{navigator.clipboard.writeText(b.dataset.copy).then(function(){{b.textContent=b.dataset.done;setTimeout(function(){{b.textContent=l}},1800)}})}}catch(e){{}}}})}})</script>
+<div class="rb-sticky" data-sticky hidden><a class="btn btn-primary" href="#support" data-loc="sticky_mobile" data-rb-cta>{t["sticky"]} {ARROW}</a></div>
+<script src="{a}/rebuild.js" defer></script>
 </main>'''
 
 
@@ -359,7 +571,9 @@ def build(lang):
     s = head_hdr
     s = re.sub(r"<title>.*?</title>", f"<title>{t['title']}</title>", s)
     s = re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*', lambda m: m.group(1) + t["desc"], s)
-    s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + t["title"], s)
+    s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + t["og_title"], s)
+    s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + t["og_desc"], s)
+    s = s.replace('<meta name="twitter:card"', f'<meta name="twitter:title" content="{t["og_title"]}">\n<meta name="twitter:description" content="{t["og_desc"]}">\n<meta name="twitter:card"', 1)
     s = re.sub(r'<link rel="canonical"[^>]*>', f'<link rel="canonical" href="{t["url"]}">\n<meta name="robots" content="noindex">', s)
     s = re.sub(r'<link rel="alternate" hreflang="nl"[^>]*>\n', "", s)
     s = re.sub(r'(hreflang="(?:ar|x-default)" href=")[^"]*', lambda m: m.group(1) + "https://moregrowth.co/rebuild/", s)
