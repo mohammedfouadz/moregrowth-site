@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GOAL = 24950
 RAISED = 0          # update as money comes in
 SUPPORTERS = 0
-DONATE_URL = "https://chuffed.org/"   # Chuffed campaign link; empty = buttons fall back to email
+DONATE_URL = "https://ko-fi.com/moregrowth"   # Ko-fi page; empty = buttons fall back to email
 
 # (ar, en, amount for 3 months) — salaries/workspace from Mohammed, rest estimates
 BUDGET = [
@@ -74,7 +74,7 @@ T = {
     sup_k="كيف تشارك", sup_h="كل مساهمة تذهب إلى بند محدد",
     tiers=[("300$", "شهر من البرامج والأدوات"), ("600$", "راتب شهر لزميل في غزة"), ("3,600$", "شهر كامل من رواتب الفريق")],
     any_amt="أو أي مبلغ تختاره",
-    methods_h="تبرّع بأمان", methods_p="نستقبل التبرعات عبر منصة Chuffed للتبرعات الجماعية، والدفع من خلالها آمن وموثوق.", give_btn="تبرّع عبر Chuffed", wa_note="لطرق تبرع أخرى، تواصل معنا عبر واتساب:", secure="تبرّع آمن وموثوق عبر منصة Chuffed",
+    methods_h="تبرّع بأمان", methods_p="نستقبل التبرعات عبر منصة Ko-fi، والدفع من خلالها آمن وموثوق.", give_btn="تبرّع عبر Ko-fi", wa_note="لطرق تبرع أخرى، تواصل معنا عبر واتساب:", secure="تبرّع آمن وموثوق عبر منصة Ko-fi",
     mail_btn="راسلنا للدعم", mail_subj="دعم إعادة بناء مورجروث",
     biz_h="ادعمنا بالمشاريع وفرص العمل", biz_p="من أقوى أشكال الدعم أن توفّر لفريقنا مشروعًا أو فرصة عمل: حملة تسويقية، أو محتوى، أو إعلانات مدفوعة لشركتك أو لشركة تعرفها. ويمكنك أيضًا شراء خدمات مقدمًا أو رعاية الحملة.",
     trust_k="الشفافية", trust_h="نلتزم أمامك بما يلي",
@@ -82,7 +82,7 @@ T = {
     partner_link="ملفنا على Google Partners",
     faq_h="أسئلة شائعة",
     faq=[("هل الدعم معفى من الضريبة؟", "لا. نحن شركة ولسنا جمعية خيرية، لذلك لا يمكننا إصدار إيصال إعفاء ضريبي. يمكن للشركات الحصول على فاتورة إذا اشترت خدمات مقدمًا."),
-         ("كيف أتبرع؟", "عبر صفحة حملتنا على منصة Chuffed، والدفع من خلالها آمن وموثوق. تُصرف التبرعات على البنود المعلنة في هذه الصفحة."),
+         ("كيف أتبرع؟", "عبر صفحة حملتنا على منصة Ko-fi، والدفع من خلالها آمن وموثوق. تُصرف التبرعات على البنود المعلنة في هذه الصفحة."),
          ("كيف أعرف أين صُرفت مساهمتي؟", "ننشر تقريرًا شهريًا على هذه الصفحة، ونجيب على أي سؤال عبر info@moregrowth.co.")],
     sign="محمد، مؤسس مورجروث", sign_p="شكرًا لأنك قرأت قصتنا. مشاركتك لهذه الصفحة دعم أيضًا.",
 ),
@@ -130,7 +130,7 @@ T = {
     sup_k="How to help", sup_h="Every contribution goes to a specific line",
     tiers=[("$300", "A month of software and tools"), ("$600", "One month's salary for a colleague in Gaza"), ("$3,600", "A full month of team salaries")],
     any_amt="Or any amount you choose",
-    methods_h="Give securely", methods_p="We take donations through Chuffed, the crowdfunding platform, so your payment is safe and trusted.", give_btn="Donate on Chuffed", wa_note="For other ways to give, reach us on WhatsApp:", secure="Safe, trusted giving through Chuffed",
+    methods_h="Give securely", methods_p="We take donations through Ko-fi, so your payment is safe and trusted.", give_btn="Donate on Ko-fi", wa_note="For other ways to give, reach us on WhatsApp:", secure="Safe, trusted giving through Ko-fi",
     mail_btn="Email us to give", mail_subj="Supporting the MoreGrowth rebuild",
     biz_h="Send us work", biz_p="One of the strongest ways to help is to bring our team a project or a job: a marketing campaign, content or paid ads for your company or one you know. You can also prepay for services or sponsor the campaign.",
     trust_k="Transparency", trust_h="Our commitments to you",
@@ -138,7 +138,7 @@ T = {
     partner_link="Our Google Partners profile",
     faq_h="Questions",
     faq=[("Is my support tax-deductible?", "No. We are a company, not a charity, so we can't issue tax receipts. Businesses that prepay for services receive a normal invoice."),
-         ("How do I give?", "Through our campaign page on Chuffed, where payment is safe and trusted. Donations go to the budget lines shown on this page."),
+         ("How do I give?", "Through our campaign page on Ko-fi, where payment is safe and trusted. Donations go to the budget lines shown on this page."),
          ("How will I know how it was spent?", "We publish a monthly report on this page and answer any question at info@moregrowth.co.")],
     sign="Mohammed, founder of MoreGrowth", sign_p="Thank you for reading our story. Sharing this page is support too.",
 ),
