@@ -93,6 +93,14 @@ T = {
     budget_k="أين تذهب الأموال", budget_h="24,950 دولار لثلاثة أشهر",
     budget_p="الرواتب هي الجزء الأكبر من المبلغ، ويليها جلب عقود العملاء. الأرقام أدناه خطتنا الحالية، وسننشر ما يُصرف فعلًا كل شهر.",
     total="المجموع", phases=[("المرحلة الأولى: 24,700 دولار", "الأجهزة، والأوراق القانونية، وأول ثلاثة أشهر من التشغيل."), ("المرحلة الثانية: 24,700 دولار", "الأشهر من الرابع إلى السادس، والتوسع في المنطقة.")],
+    ways_k="طرق الدعم", ways_h="أربع طرق لتكون جزءًا من العودة", ways_p="لسنا حملة إنسانية تقليدية: فريقنا يملك مهارات يمكنك الاستفادة منها مباشرة.",
+    ways=[("heart", "ساهم ماليًا", "ادعم تكاليف إعادة التشغيل ورواتب الفريق.", "الأفراد", "تبرّع الآن", "give"),
+          ("brief", "امنحنا مشروعًا", "تعاقد مع الفريق لتنفيذ خدمات التسويق لشركتك.", "الشركات وأصحاب الأعمال", "اطلب عرضًا", "project"),
+          ("hands", "كن راعيًا للعودة", "ساهم في تغطية راتب موظف أو تجهيز مساحة العمل.", "المؤسسات والرعاة", "تواصل للرعاية", "sponsor"),
+          ("share", "شارك قصتنا", "ساعدنا في الوصول إلى داعمين وعملاء محتملين.", "الجميع", "", "share")],
+    ways_note="بحكم طبيعة عملنا، قد يكون عقد تسويق مستمر مع شركة واحدة أكثر قيمة على المدى الطويل من تبرعات فردية كثيرة.",
+    share_txt="دُمّر مكتب مورجروث في غزة ثلاث مرات، والفريق يعود إلى العمل. ادعمهم أو شارك قصتهم:", copy="نسخ الرابط", copied="تم النسخ",
+    proj_subj="طلب عرض خدمات تسويق", spon_subj="رعاية عودة فريق مورجروث",
     sup_k="كيف تشارك", sup_h="كل مساهمة تذهب إلى بند محدد",
     tiers=[("300$", "شهر من البرامج والأدوات"), ("600$", "راتب شهر لزميل في غزة"), ("3,600$", "شهر كامل من رواتب الفريق")],
     any_amt="أو أي مبلغ تختاره",
@@ -159,6 +167,14 @@ T = {
     mk_goal_h="The result we are aiming for", mk_goal="By the end of the three months: at least $3,600 a month in client contracts, the cost of the six salaries, so the team carries on without new donations. We will publish the number of signed contracts in each monthly report.",
     budget_p="Salaries are the largest part of the total, followed by winning client contracts. These figures are our current plan, and we will publish actual spending every month.",
     total="Total", phases=[("Phase 1: $24,700", "Equipment, legal papers and the first three months of operations."), ("Phase 2: $24,700", "Months four to six, and regional growth.")],
+    ways_k="Ways to help", ways_h="Four ways to be part of our comeback", ways_p="This is not a typical aid campaign: our team has skills you can put to work directly.",
+    ways=[("heart", "Give", "Fund the restart costs and the team's salaries.", "Individuals", "Donate now", "give"),
+          ("brief", "Give us a project", "Hire the team to run marketing for your company.", "Companies and business owners", "Request a proposal", "project"),
+          ("hands", "Sponsor the comeback", "Cover a team member's salary or the workspace setup.", "Organisations and sponsors", "Talk to us about sponsoring", "sponsor"),
+          ("share", "Share our story", "Help us reach supporters and potential clients.", "Everyone", "", "share")],
+    ways_note="Given what we do, one ongoing marketing contract with a company can be worth more over time than many individual donations.",
+    share_txt="MoreGrowth's office in Gaza was destroyed three times, and the team is going back to work. Support them or share their story:", copy="Copy link", copied="Copied",
+    proj_subj="Marketing services proposal request", spon_subj="Sponsoring the MoreGrowth comeback",
     sup_k="How to help", sup_h="Every contribution goes to a specific line",
     tiers=[("$300", "A month of software and tools"), ("$600", "One month's salary for a colleague in Gaza"), ("$3,600", "A full month of team salaries")],
     any_amt="Or any amount you choose",
@@ -176,6 +192,13 @@ T = {
 ),
 }
 
+
+WAYS_ICONS = {
+    "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    "brief": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    "hands": '<path d="M7 11l3-3 3 2 4-4 4 4-7 7-3-2-2 2-5-5 3-1Z"/>',
+    "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+}
 
 def ph(label, icon=ICON_IMG, cls=""):
     return f'<figure class="rb-ph {cls}"><div>{icon}<span>{label}</span></div></figure>'
@@ -225,6 +248,20 @@ def body(lang, t):
     else:
         meter_txt = f'<b>{money(GOAL, lang)}</b> · {t["soon"]}'
     hstats = "".join(f'<div><b>{n}</b><span>{l}</span></div>' for n, l in t["hstats"])
+    import urllib.parse as up
+    share_u = t["url"]
+    st = up.quote(t["share_txt"] + " " + share_u)
+    share_btns = (f'<div class="rb-share"><a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url={up.quote(share_u)}" target="_blank" rel="noopener">LinkedIn</a>'
+                  f'<a class="btn btn-ghost" href="https://wa.me/?text={st}" target="_blank" rel="noopener">WhatsApp</a>'
+                  f'<a class="btn btn-ghost" href="https://x.com/intent/post?text={st}" target="_blank" rel="noopener">X</a>'
+                  f'<button class="btn btn-ghost" type="button" data-copy="{share_u}" data-done="{t["copied"]}">{t["copy"]}</button></div>')
+    hrefs = {"give": (give, ext), "project": (f'mailto:info@moregrowth.co?subject={html.escape(t["proj_subj"])}', ""),
+             "sponsor": (f'mailto:info@moregrowth.co?subject={html.escape(t["spon_subj"])}', "")}
+    def way(k, w):
+        ic, h, d, who, btn, kind = w
+        act = share_btns if kind == "share" else f'<a class="btn {"btn-primary" if kind == "give" else "btn-ghost"}" href="{hrefs[kind][0]}"{hrefs[kind][1]}>{btn} {ARROW}</a>'
+        return f'<article class="rb-card rb-way" data-reveal style="--d:{k*.08}s"><svg class="rb-way-ic" viewBox="0 0 24 24" aria-hidden="true">{WAYS_ICONS[ic]}</svg><h3>{h}</h3><p>{d}</p><span class="rb-who">{who}</span>{act}</article>'
+    ways = "".join(way(k, w) for k, w in enumerate(t["ways"]))
     bar = f'<div class="rb-meter-bar" role="img" aria-label="{RAISED} / {GOAL}"><i style="--w:{max(pct,1)}%"></i></div>' if SHOW_BAR else ''
     return f'''<main id="main" class="rb">
 <section class="rb-hero">
@@ -278,6 +315,12 @@ def body(lang, t):
   <article class="rb-card rb-mk" data-reveal><h3>{t["mk_h"]}</h3><p>{t["mk_p"]}</p><h4>{t["mk_how_h"]}</h4><ul>{"".join(f"<li>{x}</li>" for x in t["mk_how"])}</ul><h4>{t["mk_goal_h"]}</h4><p>{t["mk_goal"]}</p></article>
 </section>
 
+<section class="wrap rb-sec" id="ways">
+  <p class="kicker">{t["ways_k"]}</p><h2>{t["ways_h"]}</h2><p class="rb-sub">{t["ways_p"]}</p>
+  <div class="rb-ways">{ways}</div>
+  <p class="rb-ways-note">{t["ways_note"]}</p>
+</section>
+
 <section class="wrap rb-sec" id="support">
   <p class="kicker">{t["sup_k"]}</p><h2>{t["sup_h"]}</h2>
   <div class="rb-tiers">{tiers}</div>
@@ -294,6 +337,7 @@ def body(lang, t):
   <h3 class="rb-faq-h">{t["faq_h"]}</h3>{faq}
   <div class="rb-sign"><p>{t["sign_p"]}</p><b>{t["sign"]}</b></div>
 </section>
+<script>document.querySelectorAll('[data-copy]').forEach(function(b){{b.addEventListener('click',function(){{var l=b.textContent;try{{navigator.clipboard.writeText(b.dataset.copy).then(function(){{b.textContent=b.dataset.done;setTimeout(function(){{b.textContent=l}},1800)}})}}catch(e){{}}}})}})</script>
 </main>'''
 
 
