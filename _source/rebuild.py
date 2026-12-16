@@ -74,6 +74,11 @@ T = {
         ("UCAS", "بالشراكة مع حاضنة UCAS", "دعمنا بالشراكة مع مؤسسات مثل حاضنة UCAS التابعة للكلية الجامعية للعلوم التطبيقية التسويق والمبيعات لمشاريع نسائية منزلية عديدة، تعزيزًا لدور المرأة في المجتمع."),
         ("غزة", "مع مجتمع غزة التقني", "ساهمنا في الأعمال الخيرية من خلال مجتمع غزة التقني، كجزء من مسؤوليتنا كشركة."),
     ],
+    road_k="خارطة الطريق", road_h="من المساهمة إلى الاستدامة", road_p="هدف هذه الحملة ألا نحتاج إلى حملة أخرى. هذه خطتنا للأيام التسعين:",
+    road=[("الشهر الأول | العودة إلى العمل", "تجهيز مساحة العمل والأجهزة، وإعادة تشغيل الفريق، وبدء التواصل مع العملاء السابقين."),
+          ("الشهر الثاني | استعادة النشاط التجاري", "تنفيذ حملات استقطاب العملاء، وتقديم العروض التجارية، والعمل على المشاريع الجديدة."),
+          ("الشهر الثالث | بناء الدخل المستدام", "توقيع عقود متكررة، وتغطية أكبر قدر ممكن من التكاليف التشغيلية من إيرادات الشركة.")],
+    road_goal_h="الهدف النهائي", road_goal="شركة قادرة على الاستمرار من إيراداتها بدلًا من الاعتماد على التبرعات.",
     plan_k="ما سنبنيه", plan_h="نعيد تشغيل فريق غزة أولًا",
     plan=[
         ("الأولوية", "إعادة تشغيل فريق غزة", "6 من زملائنا يعودون إلى العمل برواتب منتظمة، من غرفة عمل مستقلة نستأجرها في غزة ومجهزة بالكهرباء والإنترنت، ليداوموا منها ويخدموا عملاء من المنطقة العربية والعالم."),
@@ -135,6 +140,11 @@ T = {
         ("UCAS", "with the UCAS incubator", "Together with partners such as the UCAS incubator at the University College of Applied Sciences, we supported marketing and sales for many home-based businesses run by women."),
         ("Gaza", "with the Gaza tech community", "We contribute to charitable work through Gaza's tech community, as part of our responsibility as a company."),
     ],
+    road_k="Roadmap", road_h="From your support to standing on our own", road_p="The goal of this campaign is to never need another one. Here is our plan for the 90 days:",
+    road=[("Month 1 | Back to work", "Set up the workspace and equipment, restart the team, and reconnect with past clients."),
+          ("Month 2 | Restarting the business", "Run client-acquisition campaigns, send proposals, and deliver new projects."),
+          ("Month 3 | Building lasting income", "Sign recurring contracts and cover as much of our running costs as possible from company revenue.")],
+    road_goal_h="The end goal", road_goal="A company that sustains itself from its own revenue, not from donations.",
     plan_k="What we will build", plan_h="Restarting our Gaza team comes first",
     plan=[
         ("Priority", "Restart the Gaza team", "Six of our colleagues return to work on regular salaries, from a dedicated room we rent in Gaza with power and internet, serving clients across the Arab region and beyond."),
@@ -197,6 +207,8 @@ def body(lang, t):
         return f'<article class="rb-person" data-reveal><div class="rb-pic">{pic}</div><h3>{nm}</h3><p class="rb-role">{role}</p>{f"<p class=rb-bio>{bio}</p>" if bio else ""}</article>'
     team = "".join(card(m) for m in TEAM)
     plan = "".join(f'<article class="rb-card{" rb-prio" if i == 0 else ""}" data-reveal style="--d:{i*.1}s"><span class="rb-tag">{tag}</span><h3>{h}</h3><p>{p}</p></article>' for i, (tag, h, p) in enumerate(t["plan"]))
+    road = "".join(f'<li data-reveal style="--d:{k*.08}s"><span class="rb-road-n">{k+1}</span><div><h3>{h}</h3><p>{d}</p></div></li>' for k, (h, d) in enumerate(t["road"]))
+    road += f'<li class="rb-road-goal" data-reveal><span class="rb-road-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span><div><h3>{t["road_goal_h"]}</h3><p>{t["road_goal"]}</p></div></li>'
     legal = "".join(f'<div class="rb-legal-col"><h4>{h}</h4><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for h, items in t["legal"])
     mx = max(b[2] for b in BUDGET)
     i = 0 if lang == "ar" else 1
@@ -253,6 +265,11 @@ def body(lang, t):
   <p class="kicker">{t["plan_k"]}</p><h2>{t["plan_h"]}</h2>
   <div class="rb-plan">{plan}</div>
   <div class="rb-legal" data-reveal><h3>{t["legal_h"]}</h3><div class="rb-legal-grid">{legal}</div></div>
+</section>
+
+<section class="wrap rb-sec" id="roadmap">
+  <p class="kicker">{t["road_k"]}</p><h2>{t["road_h"]}</h2><p class="rb-sub">{t["road_p"]}</p>
+  <ol class="rb-road">{road}</ol>
 </section>
 
 <section class="wrap rb-sec" id="budget">
