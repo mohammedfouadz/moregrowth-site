@@ -174,3 +174,13 @@
 .rb-mani blockquote p{margin:0 auto;max-width:900px;font-size:clamp(26px,3.6vw,46px);line-height:1.35;font-weight:700;color:var(--text)}
 .rb-mani-sub{margin:24px auto 0;padding-top:22px;border-top:1px solid var(--rb-border);max-width:900px;color:var(--muted);font-size:18px}
 .rb-mani-tag{margin:10px 0 0;font-size:14px;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+/* team: one row of six portrait cards */
+.rb-people{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.rb-person{padding:0;border:0;background:none;backdrop-filter:none}
+.rb-pic{aspect-ratio:3/4;margin-bottom:14px;border-radius:var(--radius)}
+.rb-pic img{filter:grayscale(1)}
+.rb-ini{font-size:clamp(26px,2.6vw,40px)}
+.rb-person h3{font-size:clamp(15px,1.2vw,18px)}
+.rb-role{font-size:clamp(13px,1vw,15px)}
+@media (max-width:960px){.rb-people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.rb-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rb-person{padding:0}}
