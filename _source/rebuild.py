@@ -6,6 +6,10 @@ header and footer of the privacy pages so the chrome stays identical.
 Edit the TEXT dicts and BUDGET below, then re-run.
 """
 import re, pathlib, html, json, datetime
+import hashlib as _hl
+def _ver(path):
+    with open(path,'rb') as f: return _hl.md5(f.read()).hexdigest()[:8]
+VER_CSS=_ver('assets/rebuild.css'); VER_JS=_ver('assets/rebuild.js')
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # All campaign numbers live in assets/rebuild/campaign.json (also read live by the page).
@@ -559,7 +563,7 @@ def body(lang, t):
   <div class="rb-sign"><p>{t["sign_p"]}</p><b>{t["sign"]}</b></div>
 </section>
 <div class="rb-sticky" data-sticky hidden><a class="btn btn-primary" href="#support" data-loc="sticky_mobile" data-rb-cta>{t["sticky"]} {ARROW}</a></div>
-<script src="{a}/rebuild.js" defer></script>
+<script src="{a}/rebuild.js?v={VER_JS}" defer></script>
 </main>'''
 
 
@@ -580,7 +584,7 @@ def build(lang):
     s = re.sub(r'(hreflang="en" href=")[^"]*', lambda m: m.group(1) + "https://moregrowth.co/en/rebuild/", s)
     s = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + t["url"], s)
     s = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + f"https://moregrowth.co/assets/rebuild/og-{lang}.jpg", s)
-    s = s.replace('<script type="application/ld+json">', '<link rel="stylesheet" href="%s/rebuild.css">\n<script type="application/ld+json">' % t["assets"], 1)
+    s = s.replace('<script type="application/ld+json">', '<link rel="stylesheet" href="%s/rebuild.css?v=%s">\n<script type="application/ld+json">' % (t["assets"], VER_CSS), 1)
     # language menu: AR + EN only
     s = re.sub(r'href="/privacy/"', 'href="/rebuild/"', s)
     s = re.sub(r'href="/en/privacy/"', 'href="/en/rebuild/"', s)
