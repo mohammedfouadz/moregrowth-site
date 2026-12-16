@@ -261,7 +261,9 @@ def body(lang, t):
              "sponsor": (f'mailto:info@moregrowth.co?subject={html.escape(t["spon_subj"])}', "")}
     def way(k, w):
         ic, h, d, who, btn, kind = w
-        act = share_btns if kind == "share" else f'<a class="btn {"btn-primary" if kind == "give" else "btn-ghost"}" href="{hrefs[kind][0]}"{hrefs[kind][1]}>{btn} {ARROW}</a>'
+        dc = f' data-consult="{kind}"' if kind in ("project", "sponsor") else ""
+        dc = dc.replace('"project"', '"proposal"')
+        act = share_btns if kind == "share" else f'<a class="btn {"btn-primary" if kind == "give" else "btn-ghost"}" href="{hrefs[kind][0]}"{hrefs[kind][1]}{dc}>{btn} {ARROW}</a>'
         return f'<article class="rb-card rb-way" data-reveal style="--d:{k*.08}s"><svg class="rb-way-ic" viewBox="0 0 24 24" aria-hidden="true">{WAYS_ICONS[ic]}</svg><h3>{h}</h3><p>{d}</p><span class="rb-who">{who}</span>{act}</article>'
     ways = "".join(way(k, w) for k, w in enumerate(t["ways"]))
     bar = f'<div class="rb-meter-bar" role="img" aria-label="{RAISED} / {GOAL}"><i style="--w:{max(pct,1)}%"></i></div>' if SHOW_BAR else ''

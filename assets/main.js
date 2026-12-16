@@ -199,6 +199,18 @@
       nl: { title: 'Plan een gratis adviesgesprek', sub: 'Een sessie van 30 minuten met ons team. We reageren binnen één werkdag.', name: 'Volledige naam', email: 'Zakelijk e-mailadres', company: 'Bedrijf of organisatie', phone: 'Telefoon of WhatsApp', ph: '+31 …', opt: '(optioneel)', interest: 'Waarmee kunnen we helpen?', ai: 'AI-transformatie', mk: 'Digitale marketing', both: 'Beide', msg: 'Vertel kort over je doel', send: 'Verstuur aanvraag', sending: 'Versturen…', okT: 'Aanvraag ontvangen ✓', okP: 'Bedankt! We mailen je binnen één werkdag om de sessie in te plannen.', close: 'Sluiten', err: 'Versturen mislukt. Probeer opnieuw of mail naar info@moregrowth.co', req: 'Vul de verplichte velden in', subject: 'Adviesaanvraag via de website', privacy: 'We gebruiken je gegevens alleen om op je aanvraag te reageren.' }
     };
     var t = L[doc.lang] || L.en;
+    // Extra request types (used on /rebuild): same dialog, different title, options and subject.
+    var M = {
+      ar: {
+        proposal: { title: 'اطلب عرضًا لشركتك', sub: 'أخبرنا بما تحتاجه، ونرسل لك عرضًا مخصصًا خلال يومي عمل. كل مشروع يعيد زميلًا من فريقنا في غزة إلى العمل.', legend: 'ما الخدمة التي تحتاجها؟', opts: ['إدارة السوشيال ميديا والمحتوى', 'الإعلانات الممولة', 'تحسين محركات البحث SEO', 'التحول بالذكاء الاصطناعي'], msg: 'أخبرنا عن شركتك وهدفك', subject: 'طلب عرض من صفحة الحملة', okP: 'شكرًا لك! سنراجع طلبك ونرسل لك عرضًا على بريدك خلال يومي عمل.' },
+        sponsor: { title: 'كن راعيًا للعودة', sub: 'رعايتك تعيد زميلًا إلى عمله أو تجهز مساحة عمل الفريق في غزة. نشكر الرعاة علنًا على هذه الصفحة إن رغبوا.', legend: 'ماذا تود أن ترعى؟', opts: ['راتب موظف لشهر أو أكثر (600$ شهريًا)', 'تجهيز مساحة العمل والأجهزة', 'رعاية عامة للحملة'], msg: 'أي تفاصيل تود إضافتها', subject: 'طلب رعاية من صفحة الحملة', okP: 'شكرًا لك! سنتواصل معك على بريدك خلال يوم عمل واحد لترتيب الرعاية.' }
+      },
+      en: {
+        proposal: { title: 'Request a proposal', sub: 'Tell us what you need and we will send a tailored proposal within two business days. Every project brings a colleague in Gaza back to work.', legend: 'Which service do you need?', opts: ['Social media and content', 'Paid ads', 'SEO', 'AI transformation'], msg: 'Tell us about your company and goal', subject: 'Proposal request from the campaign page', okP: 'Thank you! We will review your request and email you a proposal within two business days.' },
+        sponsor: { title: 'Sponsor the comeback', sub: 'Your sponsorship brings a colleague back to work or sets up the team workspace in Gaza. Sponsors are thanked publicly on this page if they wish.', legend: 'What would you like to sponsor?', opts: ['A salary for one month or more ($600/month)', 'Workspace and equipment setup', 'General campaign sponsorship'], msg: 'Anything you would like to add', subject: 'Sponsorship request from the campaign page', okP: 'Thank you! We will email you within one business day to arrange the sponsorship.' }
+      }
+    };
+    var modes = M[doc.lang] || M.en, mode = null;
     var d = document.createElement('dialog');
     d.className = 'consult';
     d.setAttribute('aria-labelledby', 'consult-title');
@@ -206,27 +218,39 @@
       '<button type="button" class="c-x" aria-label="' + t.close + '">&times;</button>' +
       '<form class="c-form" novalidate>' +
         '<h2 id="consult-title">' + t.title + '</h2><p class="c-sub">' + t.sub + '</p>' +
-        '<fieldset class="c-interest"><legend>' + t.interest + '</legend>' +
-          ['ai', 'mk', 'both'].map(function (k, i) { return '<label><input type="radio" name="interest" value="' + k + '"' + (i === 2 ? ' checked' : '') + '><span>' + t[k] + '</span></label>'; }).join('') +
-        '</fieldset>' +
+        '<fieldset class="c-interest"></fieldset>' +
         '<div class="c-grid">' +
           '<label class="c-f"><span>' + t.name + ' *</span><input name="name" autocomplete="name" required></label>' +
           '<label class="c-f"><span>' + t.email + ' *</span><input name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" required></label>' +
           '<label class="c-f"><span>' + t.company + ' *</span><input name="company" autocomplete="organization" required></label>' +
           '<label class="c-f"><span>' + t.phone + ' <em>' + t.opt + '</em></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="' + t.ph + '"></label>' +
         '</div>' +
-        '<label class="c-f"><span>' + t.msg + ' <em>' + t.opt + '</em></span><textarea name="message" rows="3"></textarea></label>' +
+        '<label class="c-f"><span><i class="c-msg">' + t.msg + '</i> <em>' + t.opt + '</em></span><textarea name="message" rows="3"></textarea></label>' +
         '<input type="checkbox" name="botcheck" class="c-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
         '<p class="c-err" role="alert" hidden></p>' +
         '<button type="submit" class="btn btn-primary c-send">' + t.send + '</button>' +
         '<p class="c-priv">' + t.privacy + '</p>' +
       '</form>' +
-      '<div class="c-ok" hidden><div class="c-ok-ic" aria-hidden="true">✓</div><h2>' + t.okT + '</h2><p>' + t.okP + '</p><button type="button" class="btn btn-ghost c-done">' + t.close + '</button></div>';
+      '<div class="c-ok" hidden><div class="c-ok-ic" aria-hidden="true">✓</div><h2>' + t.okT + '</h2><p class="c-okp">' + t.okP + '</p><button type="button" class="btn btn-ghost c-done">' + t.close + '</button></div>';
     document.body.appendChild(d);
     var form = d.querySelector('form'), ok = d.querySelector('.c-ok'), err = d.querySelector('.c-err'), send = d.querySelector('.c-send');
+    var fs = form.querySelector('.c-interest');
+    function radios(legend, items, checked) {
+      fs.innerHTML = '<legend>' + legend + '</legend>' + items.map(function (it, i) { return '<label><input type="radio" name="interest" value="' + it[0] + '"' + (i === checked ? ' checked' : '') + '><span>' + it[1] + '</span></label>'; }).join('');
+    }
     function open(interest) {
       form.hidden = false; ok.hidden = true; err.hidden = true;
-      var r = form.querySelector('input[value="' + (interest || 'both') + '"]'); if (r) r.checked = true;
+      mode = modes[interest] || null;
+      var m = mode || { title: t.title, sub: t.sub, msg: t.msg, okP: t.okP };
+      d.querySelector('#consult-title').textContent = m.title;
+      d.querySelector('.c-sub').textContent = m.sub;
+      d.querySelector('.c-msg').textContent = m.msg;
+      d.querySelector('.c-okp').textContent = m.okP;
+      if (mode) radios(mode.legend, mode.opts.map(function (o, i) { return ['o' + i, o]; }), 0);
+      else {
+        radios(t.interest, ['ai', 'mk', 'both'].map(function (k) { return [k, t[k]]; }), 2);
+        var r = form.querySelector('input[value="' + (interest || 'both') + '"]'); if (r) r.checked = true;
+      }
       d.showModal(); doc.classList.add('modal-open');
       setTimeout(function () { form.name.focus(); }, 50);
       (window.dataLayer = window.dataLayer || []).push({ event: 'consult_open', interest: interest || 'both' });
@@ -248,17 +272,21 @@
       if (bad) { err.textContent = t.req; err.hidden = false; bad.focus(); return; }
       if (form.botcheck.checked) return;
       err.hidden = true;
-      var data = { name: form.name.value.trim(), email: form.email.value.trim(), company: form.company.value.trim(), phone: form.phone.value.trim(), interest: t[form.interest.value], message: form.message.value.trim(), page: location.href };
+      var sel = form.querySelector('input[name="interest"]:checked');
+      var label = sel ? sel.parentNode.textContent : '';
+      var subj = mode ? mode.subject : t.subject;
+      var data = { name: form.name.value.trim(), email: form.email.value.trim(), company: form.company.value.trim(), phone: form.phone.value.trim(), interest: label, message: form.message.value.trim(), page: location.href };
+      if (mode) data.request_type = mode === modes.sponsor ? 'sponsorship' : 'proposal';
       toCrm(data);
       if (!FORM_KEY) {
         var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
-        location.href = 'mailto:info@moregrowth.co?subject=' + encodeURIComponent(t.subject + ': ' + data.company) + '&body=' + encodeURIComponent(body);
-        done(form.interest.value);
+        location.href = 'mailto:info@moregrowth.co?subject=' + encodeURIComponent(subj + ': ' + data.company) + '&body=' + encodeURIComponent(body);
+        done(data.request_type || form.interest.value);
         return;
       }
       send.disabled = true; send.textContent = t.sending;
-      var payload = Object.assign({ access_key: FORM_KEY, subject: t.subject + ': ' + data.company, from_name: 'moregrowth.co', replyto: data.email, botcheck: false }, data);
-      var interest = form.interest.value;
+      var payload = Object.assign({ access_key: FORM_KEY, subject: subj + ': ' + data.company, from_name: 'moregrowth.co', replyto: data.email, botcheck: false }, data);
+      var interest = data.request_type || form.interest.value;
       fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json(); })
         .then(function (j) { if (j && j.success) done(interest); else throw 0; })

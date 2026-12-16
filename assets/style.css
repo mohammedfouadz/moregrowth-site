@@ -414,3 +414,4 @@ html.modal-open{overflow:hidden}
 .pv-sec strong{color:var(--text)}
 .pv-sec a{color:var(--green)}
 @media (max-width:860px){.pv-layout{grid-template-columns:minmax(0,1fr)}.pv-toc{position:static}.pv-hero{padding-top:120px}}
+.c-msg{font-style:normal}
