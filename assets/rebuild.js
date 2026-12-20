@@ -187,7 +187,8 @@
   var root = document.querySelector('[data-hs]');
   if (!root) return;
   var slides = root.querySelectorAll('.hs-slide'), bars = root.querySelectorAll('.hs-bar');
-  var n = slides.length, cur = 0, t0 = 0, raf = 0, paused = false, DUR = 6000;
+  var n = slides.length, cur = 0, t0 = 0, raf = 0, paused = false, FIRST = 2500, DUR = 4000;
+  function dur() { return cur === 0 ? FIRST : DUR; }
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rtl = document.documentElement.dir === 'rtl';
   function vid(i) { return slides[i].querySelector('video'); }
@@ -207,14 +208,14 @@
     if (paused || still) return;
     var v = vid(cur), p;
     if (v) { p = v.duration ? v.currentTime / v.duration : 0; if (v.ended) return show(cur + 1); }
-    else { p = (now - t0) / DUR; if (p >= 1) return show(cur + 1); }
+    else { p = (now - t0) / dur(); if (p >= 1) return show(cur + 1); }
     bars[cur].querySelector('b').style.setProperty('--p', Math.min(p, 1));
   }
   root.querySelector('.hs-prev').addEventListener('click', function () { show(cur - 1, true); });
   root.querySelector('.hs-next').addEventListener('click', function () { show(cur + 1, true); });
   bars.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
   root.addEventListener('mouseenter', function () { paused = true; var v = vid(cur); if (v) v.pause(); });
-  root.addEventListener('mouseleave', function () { var el = performance.now(); paused = false; t0 = el - (parseFloat(bars[cur].querySelector('b').style.getPropertyValue('--p')) || 0) * DUR; var v = vid(cur); if (v && !still) v.play().catch(function () {}); });
+  root.addEventListener('mouseleave', function () { var el = performance.now(); paused = false; t0 = el - (parseFloat(bars[cur].querySelector('b').style.getPropertyValue('--p')) || 0) * dur(); var v = vid(cur); if (v && !still) v.play().catch(function () {}); });
   root.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') show(cur + (rtl ? 1 : -1), true);
     else if (e.key === 'ArrowRight') show(cur + (rtl ? -1 : 1), true);
