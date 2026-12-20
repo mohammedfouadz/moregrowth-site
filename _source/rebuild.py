@@ -61,12 +61,12 @@ T = {
     cta="ساهم في عودتهم إلى العمل", cta2="اقرأ قصتنا",
     raised="جُمع حتى الآن", of="من هدف", supporters="داعمًا", soon="تنطلق الحملة قريبًا", count="عدد الداعمين حتى الآن:", goal="الهدف",
     photo_cap="مبنى مكتبنا في غزة بعد القصف",
-    stats=[("15+", "موظفًا قبل الحرب، يعيلون عائلات كثيرة"), ("15", "عميلًا في السعودية وفلسطين والكويت والبحرين"), ("3", "مرات دُمّر فيها مكتبنا"), ("2020", "شريك معتمد من Google منذ")],
+    stats=[("15+", "موظفًا قبل الحرب، يعيلون عائلات كثيرة"), ("عشرات", "العملاء في السعودية وفلسطين والكويت والبحرين"), ("3", "مرات دُمّر فيها مكتبنا"), ("2020", "شريك معتمد من Google منذ")],
     story_k="قصتنا", story_h="من فريق يكبر إلى مكتب تحت الركام",
     ch=[
-        ("ما بنيناه", "في غزة بنينا مورجروث للحلول الرقمية: فريق من أكثر من 15 موظفًا وموظفة، يعيل عملهم عائلات كثيرة. منذ 2020 ونحن شريك معتمد من Google، وخدمنا 15 عميلًا في السعودية وفلسطين والكويت والبحرين في التسويق الرقمي والإعلانات المدفوعة وكتابة المحتوى والاستشارات التسويقية."),
+        ("ما بنيناه", "في غزة بنينا مورجروث للحلول الرقمية: فريق من أكثر من 15 موظفًا وموظفة، يعيل عملهم عائلات كثيرة. منذ 2020 ونحن شريك معتمد من Google، وخدمنا عشرات العملاء في السعودية وفلسطين والكويت والبحرين في التسويق الرقمي والإعلانات المدفوعة وكتابة المحتوى والاستشارات التسويقية."),
         ("ما حدث", "في الحرب دُمّر مكتبنا ثلاث مرات. في كل مرة كنا نجمع ما تبقى ونبدأ من جديد، حتى لم يبقَ ما نجمعه. توقفت العقود، وضاعت المشاريع، وتفرّق الفريق."),
-        ("لماذا لم نتوقف", "الشركة ما زالت قائمة، ولدينا فريق يعمل اليوم في عُمان وفلسطين، لكن بلا مكتب. أعدنا بناء موقعنا وهويتنا، وعدنا للتواصل مع العملاء. ما ينقصنا هو الشيء الوحيد الذي لا يُبنى بالإصرار وحده: ثلاثة أشهر من التكاليف الجارية حتى تقف الشركة على قدميها من جديد."),
+        ("لماذا لم نتوقف", "الشركة ما زالت قائمة، لكن عملها متوقف اليوم. لدينا فريق جاهز للعمل في فلسطين وعُمان، يملك الخبرة والعلاقات، لكنه بلا مكتب ولا تمويل يغطي تكاليف التشغيل. أعدنا بناء موقعنا وهويتنا استعدادًا للعودة. ما ينقصنا هو الشيء الوحيد الذي لا يُبنى بالإصرار وحده: ثلاثة أشهر من التكاليف الجارية حتى نستأنف العمل وتقف الشركة على قدميها من جديد."),
     ],
     ph_team="صورة الفريق في المكتب (قريبًا)",
     ba_k="قبل وبعد", ba_h="المكتب الذي عملنا منه",
@@ -136,12 +136,12 @@ T = {
     cta="Help them get back to work", cta2="Read our story",
     raised="raised so far", of="of", supporters="supporters", soon="Campaign opens soon", count="Supporters so far:", goal="Goal",
     photo_cap="Our office building in Gaza after the strike",
-    stats=[("15+", "people on our team before the war, supporting many families"), ("15", "clients in Saudi Arabia, Palestine, Kuwait and Bahrain"), ("3", "times our office was destroyed"), ("2020", "Google Partner since")],
+    stats=[("15+", "people on our team before the war, supporting many families"), ("Dozens", "of clients in Saudi Arabia, Palestine, Kuwait and Bahrain"), ("3", "times our office was destroyed"), ("2020", "Google Partner since")],
     story_k="Our story", story_h="From a growing team to an office under rubble",
     ch=[
-        ("What we built", "In Gaza we built MoreGrowth Digital Solutions: a team of more than 15 people whose salaries supported many families. Since 2020 we have been a Google Partner, serving 15 clients in Saudi Arabia, Palestine, Kuwait and Bahrain with digital marketing, paid ads, content and marketing consulting."),
+        ("What we built", "In Gaza we built MoreGrowth Digital Solutions: a team of more than 15 people whose salaries supported many families. Since 2020 we have been a Google Partner, serving dozens of clients in Saudi Arabia, Palestine, Kuwait and Bahrain with digital marketing, paid ads, content and marketing consulting."),
         ("What happened", "During the war our office was destroyed three times. Each time we gathered what was left and started again, until there was nothing left to gather. Contracts stopped, projects were lost, and the team was scattered."),
-        ("Why we didn't stop", "The company is still standing, with team members working today in Oman and Palestine, but without an office. We have rebuilt our website and brand and are back in touch with clients. What we lack is the one thing determination alone can't build: three months of running costs until the business can carry itself again."),
+        ("Why we didn't stop", "The company still exists, but our work is on hold today. We have a team in Palestine and Oman that is ready to work, with the skills and the relationships, but no office and no funding for running costs. We have rebuilt our website and brand so we are ready to return. What we lack is the one thing determination alone can't build: three months of running costs so we can resume work and the business can carry itself again."),
     ],
     ph_team="Team photo at the office (coming soon)",
     ba_k="Before and after", ba_h="The office we worked from",
@@ -341,6 +341,10 @@ def ph(label, icon=ICON_IMG, cls=""):
     return f'<figure class="rb-ph {cls}"><div>{icon}<span>{label}</span></div></figure>'
 
 
+def mo_h(h):
+    a, _, b = h.partition("|")
+    return f'<span class="rb-mo">{a.strip()}</span>{b.strip()}' if b else h
+
 def money(n, lang):
     v = f"{n:,.2f}" if isinstance(n, float) and n % 1 else f"{int(n):,}"
     return f"${v}" if lang == "en" else f"{v}$"
@@ -419,7 +423,7 @@ def body(lang, t):
                 f'<li><b data-p="left">{money(left, lang)}</b><span>{t["p_left"]}</span></li>'
                 f'<li><b data-p="sup">{SUPPORTERS}</b><span>{t["p_sup"]}</span></li></ul>'
                 f'<p class="rb-prog-upd">{t["p_upd"]} <time data-p="upd" datetime="{DATA["updated"]}">{fmt_date(DATA["updated"], lang)}</time>. {t["p_manual"]}</p></div>')
-    road = "".join(f'<li data-reveal style="--d:{k*.08}s"><span class="rb-road-n">{k+1}</span><div><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></li>' for k, (h, items) in enumerate(t["road"]))
+    road = "".join(f'<li data-reveal style="--d:{k*.08}s"><span class="rb-road-n">{k+1}</span><div><h3>{mo_h(h)}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></li>' for k, (h, items) in enumerate(t["road"]))
     road += f'<li class="rb-road-goal" data-reveal><span class="rb-road-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span><div><h3>{t["road_goal_h"]}</h3><p>{t["road_goal"]}</p></div></li>'
     costs = {c["key"]: c for c in DATA["monthly_costs"]}
     total_m = sum(c["amount"] for c in DATA["monthly_costs"])
@@ -494,10 +498,6 @@ def body(lang, t):
   <div class="rb-story">{ch}</div>
 </section>
 
-<section class="wrap rb-sec" id="team">
-  <p class="kicker">{t["team_k"]}</p><h2>{t["team_h"]}</h2><p class="rb-sub">{t["team_p"]}</p>
-  <div class="rb-people">{team}</div>
-</section>
 
 
 
@@ -546,7 +546,7 @@ def body(lang, t):
   {picker}
   <div class="rb-give">
     <div class="rb-card"><h3>{t["methods_h"]}</h3><p>{t["methods_p"]}</p><a class="btn btn-primary" href="{give}"{ext} data-loc="give_card" data-rb-cta>{give_btn} {ARROW}</a><p class="rb-out-note">{t["outbound"]}</p></div>
-    <div class="rb-card"><h3>{t["biz_h"]}</h3><p>{t["biz_p"]}</p><div class="rb-contact"><a class="btn btn-ghost" href="{mail}">info@moregrowth.co</a><p>{t["wa_note"]}</p><a class="btn btn-ghost" href="https://wa.me/970592200373" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span dir="ltr">+970 59 220 0373</span></a></div></div>
+    <div class="rb-card"><h3>{t["biz_h"]}</h3><p>{t["biz_p"]}</p><div class="rb-contact"><a class="btn btn-ghost" href="{mail}">info@moregrowth.co</a><p>{t["wa_note"]}</p><a class="btn btn-ghost" href="https://wa.me/972597240805" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span dir="ltr">+972 59-724-0805</span></a></div></div>
   </div>
 </section>
 

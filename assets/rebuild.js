@@ -148,7 +148,7 @@
 
   /* ---------- section views (once each) ---------- */
   if ('IntersectionObserver' in window) {
-    var views = { budget: 'funding_breakdown_view', team: 'team_section_view', sustain: 'sustainability_section_view' };
+    var views = { budget: 'funding_breakdown_view', sustain: 'sustainability_section_view' };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { track(views[en.target.id]); io.unobserve(en.target); }
