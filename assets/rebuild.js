@@ -180,3 +180,54 @@
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 })();
+
+/* hero slider */
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-hs]');
+  if (!root) return;
+  var slides = root.querySelectorAll('.hs-slide'), bars = root.querySelectorAll('.hs-bar');
+  var n = slides.length, cur = 0, t0 = 0, raf = 0, paused = false, DUR = 6000;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rtl = document.documentElement.dir === 'rtl';
+  function vid(i) { return slides[i].querySelector('video'); }
+  function setBars() { for (var i = 0; i < n; i++) bars[i].querySelector('b').style.setProperty('--p', i < cur ? 1 : 0); }
+  function show(i, user) {
+    var v = vid(cur); if (v) { v.pause(); }
+    slides[cur].classList.remove('on'); slides[cur].setAttribute('aria-hidden', 'true');
+    cur = (i + n) % n;
+    slides[cur].classList.add('on'); slides[cur].removeAttribute('aria-hidden');
+    setBars(); t0 = performance.now();
+    v = vid(cur);
+    if (v) { v.preload = 'auto'; v.currentTime = 0; if (!still) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+    if (user && window.dataLayer) window.dataLayer.push({ event: 'hero_slide_change', slide_index: cur + 1 });
+  }
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (paused || still) return;
+    var v = vid(cur), p;
+    if (v) { p = v.duration ? v.currentTime / v.duration : 0; if (v.ended) return show(cur + 1); }
+    else { p = (now - t0) / DUR; if (p >= 1) return show(cur + 1); }
+    bars[cur].querySelector('b').style.setProperty('--p', Math.min(p, 1));
+  }
+  root.querySelector('.hs-prev').addEventListener('click', function () { show(cur - 1, true); });
+  root.querySelector('.hs-next').addEventListener('click', function () { show(cur + 1, true); });
+  bars.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+  root.addEventListener('mouseenter', function () { paused = true; var v = vid(cur); if (v) v.pause(); });
+  root.addEventListener('mouseleave', function () { var el = performance.now(); paused = false; t0 = el - (parseFloat(bars[cur].querySelector('b').style.getPropertyValue('--p')) || 0) * DUR; var v = vid(cur); if (v && !still) v.play().catch(function () {}); });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur + (rtl ? 1 : -1), true);
+    else if (e.key === 'ArrowRight') show(cur + (rtl ? -1 : 1), true);
+  });
+  var sx = null;
+  root.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(cur + ((dx < 0) !== rtl ? 1 : -1), true);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) t0 = performance.now(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { paused = !e.isIntersecting; if (paused) { var v = vid(cur); if (v) v.pause(); } else { t0 = performance.now(); var v2 = vid(cur); if (v2 && !still) v2.play().catch(function () {}); } }); }).observe(root);
+  }
+  setBars(); t0 = performance.now(); raf = requestAnimationFrame(tick);
+})();

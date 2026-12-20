@@ -61,6 +61,8 @@ T = {
     cta="ساهم في عودتهم إلى العمل", cta2="اقرأ قصتنا",
     raised="جُمع حتى الآن", of="من هدف", supporters="داعمًا", soon="تنطلق الحملة قريبًا", count="عدد الداعمين حتى الآن:", goal="الهدف",
     photo_cap="مبنى مكتبنا في غزة بعد القصف",
+    slides=[("بعد القصف", "مبنى مكتبنا في غزة بعد القصف"), ("قبل الحرب", "مدخل مكتبنا في غزة"), ("قبل الحرب", "يوم عمل عادي في مكتبنا"), ("الفريق", "جزء من فريقنا في غزة"), ("أثرنا", "تدريب الطلاب والخريجين على العمل الحر مع حاضنة يوكاس التكنولوجية")],
+    sl_prev="الصورة السابقة", sl_next="الصورة التالية", sl_label="صور من مورجروث", sl_go="الانتقال إلى الصورة",
     stats=[("15+", "موظفًا قبل الحرب، يعيلون عائلات كثيرة"), ("عشرات", "العملاء في السعودية وفلسطين والكويت والبحرين"), ("3", "مرات دُمّر فيها مكتبنا"), ("2020", "شريك معتمد من Google منذ")],
     story_k="قصتنا", story_h="من فريق يكبر إلى مكتب تحت الركام",
     ch=[
@@ -136,6 +138,8 @@ T = {
     cta="Help them get back to work", cta2="Read our story",
     raised="raised so far", of="of", supporters="supporters", soon="Campaign opens soon", count="Supporters so far:", goal="Goal",
     photo_cap="Our office building in Gaza after the strike",
+    slides=[("After the strike", "Our office building in Gaza after the strike"), ("Before the war", "The entrance to our office in Gaza"), ("Before the war", "An ordinary working day in our office"), ("The team", "Part of our team in Gaza"), ("Our impact", "Training students and graduates in freelancing with the UCAS Technology Incubator")],
+    sl_prev="Previous photo", sl_next="Next photo", sl_label="Photos from MoreGrowth", sl_go="Go to photo",
     stats=[("15+", "people on our team before the war, supporting many families"), ("Dozens", "of clients in Saudi Arabia, Palestine, Kuwait and Bahrain"), ("3", "times our office was destroyed"), ("2020", "Google Partner since")],
     story_k="Our story", story_h="From a growing team to an office under rubble",
     ch=[
@@ -341,6 +345,25 @@ def ph(label, icon=ICON_IMG, cls=""):
     return f'<figure class="rb-ph {cls}"><div>{icon}<span>{label}</span></div></figure>'
 
 
+SLIDE_MEDIA = [("img", "office-destroyed.jpg"), ("img", "office-sign.jpg"), ("video", "office.mp4"), ("img", "team-gaza.jpg"), ("img", "training.jpg")]
+CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
+
+def hero_slider(t, a):
+    bars, slides = [], []
+    for i, ((kind, f), (tag, cap)) in enumerate(zip(SLIDE_MEDIA, t["slides"])):
+        on = " on" if i == 0 else ""
+        if kind == "video":
+            media = f'<video src="{a}/rebuild/{f}" poster="{a}/rebuild/office-poster.jpg" muted playsinline preload="none" aria-label="{cap}"></video>'
+        else:
+            lazy = "" if i == 0 else ' loading="lazy"'
+            media = f'<img src="{a}/rebuild/{f}" alt="{cap}" width="780" height="1040"{lazy}>'
+        slides.append(f'<div class="hs-slide{on}" role="group" aria-roledescription="slide" aria-label="{i+1} / {len(SLIDE_MEDIA)}"{"" if i == 0 else " aria-hidden=\"true\""}>{media}<figcaption class="hs-cap"><small>{tag}</small><span>{cap}</span></figcaption></div>')
+        bars.append(f'<button type="button" class="hs-bar" aria-label="{t["sl_go"]} {i+1}"><b></b></button>')
+    return (f'<figure class="hs" data-hs data-reveal="zoom" aria-roledescription="carousel" aria-label="{t["sl_label"]}">'
+            f'<div class="hs-bars">{"".join(bars)}</div>{"".join(slides)}'
+            f'<button type="button" class="hs-nav hs-prev" aria-label="{t["sl_prev"]}">{CHEV}</button>'
+            f'<button type="button" class="hs-nav hs-next" aria-label="{t["sl_next"]}">{CHEV}</button></figure>')
+
 def mo_h(h):
     a, _, b = h.partition("|")
     return f'<span class="rb-mo">{a.strip()}</span>{b.strip()}' if b else h
@@ -483,7 +506,7 @@ def body(lang, t):
       <p class="rb-every">{t["every"]}</p>
       {lock}
     </div>
-    <figure class="rb-hero-photo" data-reveal="zoom"><img src="{a}/rebuild/office-destroyed.jpg" alt="{t["photo_cap"]}" width="1170" height="1560"><figcaption>{t["photo_cap"]}</figcaption></figure>
+    {hero_slider(t, a)}
   </div>
 </section>
 
