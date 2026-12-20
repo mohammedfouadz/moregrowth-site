@@ -345,7 +345,7 @@ def ph(label, icon=ICON_IMG, cls=""):
     return f'<figure class="rb-ph {cls}"><div>{icon}<span>{label}</span></div></figure>'
 
 
-SLIDE_MEDIA = [("img", "office-destroyed.jpg"), ("img", "office-sign.jpg"), ("video", "office.mp4"), ("img", "team-gaza.jpg"), ("img", "team-iftar.jpg"), ("img", "training.jpg")]
+SLIDE_MEDIA = [("img", "office-rubble.jpg"), ("img", "office-sign.jpg"), ("video", "office.mp4"), ("img", "team-gaza.jpg"), ("img", "team-iftar.jpg"), ("img", "training.jpg")]
 CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'
 
 def hero_slider(t, a):
