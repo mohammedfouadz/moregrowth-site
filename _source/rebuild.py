@@ -341,6 +341,10 @@ def ph(label, icon=ICON_IMG, cls=""):
     return f'<figure class="rb-ph {cls}"><div>{icon}<span>{label}</span></div></figure>'
 
 
+def mo_h(h):
+    a, _, b = h.partition("|")
+    return f'<span class="rb-mo">{a.strip()}</span>{b.strip()}' if b else h
+
 def money(n, lang):
     v = f"{n:,.2f}" if isinstance(n, float) and n % 1 else f"{int(n):,}"
     return f"${v}" if lang == "en" else f"{v}$"
@@ -419,7 +423,7 @@ def body(lang, t):
                 f'<li><b data-p="left">{money(left, lang)}</b><span>{t["p_left"]}</span></li>'
                 f'<li><b data-p="sup">{SUPPORTERS}</b><span>{t["p_sup"]}</span></li></ul>'
                 f'<p class="rb-prog-upd">{t["p_upd"]} <time data-p="upd" datetime="{DATA["updated"]}">{fmt_date(DATA["updated"], lang)}</time>. {t["p_manual"]}</p></div>')
-    road = "".join(f'<li data-reveal style="--d:{k*.08}s"><span class="rb-road-n">{k+1}</span><div><h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></li>' for k, (h, items) in enumerate(t["road"]))
+    road = "".join(f'<li data-reveal style="--d:{k*.08}s"><span class="rb-road-n">{k+1}</span><div><h3>{mo_h(h)}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></li>' for k, (h, items) in enumerate(t["road"]))
     road += f'<li class="rb-road-goal" data-reveal><span class="rb-road-n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></span><div><h3>{t["road_goal_h"]}</h3><p>{t["road_goal"]}</p></div></li>'
     costs = {c["key"]: c for c in DATA["monthly_costs"]}
     total_m = sum(c["amount"] for c in DATA["monthly_costs"])

@@ -148,16 +148,29 @@
 .rb-hstats span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
 .rb-hero .rb-meter{margin-bottom:20px}
 .rb-every{margin:14px 0 0;color:var(--text);font-size:15px}
-.rb-road{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:820px}
-.rb-road>li{display:grid;grid-template-columns:44px 1fr;gap:18px;position:relative;padding-bottom:26px}
-.rb-road>li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:21px;top:46px;bottom:4px;width:2px;background:linear-gradient(var(--green),rgba(0,212,255,.25))}
-.rb-road-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#082E66;background:linear-gradient(135deg,#00DF7C,#00D4FF)}
+.rb-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.rb-road::before{content:"";position:absolute;top:21px;inset-inline:16.6%;height:2px;background:linear-gradient(90deg,#00DF7C,#00D4FF);opacity:.55}
+.rb-road>li{display:flex;flex-direction:column;align-items:center;gap:14px}
+.rb-road-n{position:relative;z-index:1;flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#082E66;background:linear-gradient(135deg,#00DF7C,#00D4FF);box-shadow:0 0 0 6px var(--bg)}
 .rb-road-n svg{width:20px;height:20px;fill:none;stroke:#082E66;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.rb-road h3{margin:8px 0 6px;font-size:1.1rem}
+.rb-road>li>div{width:100%;flex:1;padding:22px 22px 20px;border-radius:20px;border:1px solid var(--rb-border);background:var(--rb-glass);box-shadow:0 10px 30px -18px rgba(8,46,102,.25)}
+.rb-road h3{margin:0 0 4px;font-size:1.15rem}
+.rb-road h3 .rb-mo{display:block;font-size:.8rem;font-weight:600;color:var(--green);margin-bottom:6px}
 .rb-road p{margin:0;color:var(--muted);line-height:1.7}
-.rb-road-goal div{padding:16px 18px;border-radius:var(--radius);border:1px solid var(--rb-border);background:var(--rb-glass,rgba(255,255,255,.6))}
-.rb-road-goal h3{margin-top:0}
-.rb-road-goal p{color:var(--text)}
+.rb-road ul{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--rb-border);color:var(--muted);line-height:1.6}
+.rb-road ul li{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.rb-road ul li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(0,223,124,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300a35c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.rb-road>li.rb-road-goal{grid-column:1/-1;flex-direction:row;gap:18px;margin-top:8px}
+.rb-road>li.rb-road-goal>div{display:flex;align-items:center;gap:18px;padding:22px 26px;background:linear-gradient(120deg,#082E66,#0b3f86);border:0;color:#fff}
+.rb-road .rb-road-goal h3{margin:0;color:#7ef0b8;white-space:nowrap}
+.rb-road .rb-road-goal p{margin:0;color:#fff;font-size:1.05rem}
+@media(max-width:720px){
+.rb-road{grid-template-columns:1fr}
+.rb-road::before{top:22px;bottom:22px;inset-inline-start:21px;inset-inline-end:auto;width:2px;height:auto;background:linear-gradient(#00DF7C,#00D4FF)}
+.rb-road>li{flex-direction:row;align-items:flex-start}
+.rb-road>li.rb-road-goal>div{flex-direction:column;align-items:flex-start;gap:6px}
+.rb-road .rb-road-goal h3{white-space:normal}
+}
 .rb-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .rb-way{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .rb-way-ic{width:34px;height:34px;fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
@@ -202,8 +215,6 @@
 .rb-fine{margin:16px 0 0;font-size:14px;color:var(--muted);max-width:820px;line-height:1.7}
 .rb-out-note{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
 /* roadmap bullets */
-.rb-road ul{margin:6px 0 0;padding-inline-start:1.1em;color:var(--muted);line-height:1.8;list-style:disc}
-.rb-road ul li{display:list-item;padding:0}
 .rb-close{margin:26px 0 0;padding:20px 24px;border-inline-start:3px solid var(--green);border-radius:0 var(--radius) var(--radius) 0;background:var(--rb-glass,rgba(255,255,255,.5));max-width:820px}
 [dir=rtl] .rb-close{border-radius:var(--radius) 0 0 var(--radius)}
 .rb-close p{margin:0;font-size:clamp(17px,1.6vw,20px);font-weight:700;color:var(--text);line-height:1.7}
