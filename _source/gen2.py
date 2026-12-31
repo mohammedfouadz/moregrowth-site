@@ -387,10 +387,11 @@ def privacy_main(t, P):
 
 
 os.makedirs(os.path.join(OUT, "en"), exist_ok=True)
-open(os.path.join(OUT, "index.html"), "w").write(page(AR))
-open(os.path.join(OUT, "en", "index.html"), "w").write(page(EN))
-os.makedirs(os.path.join(OUT, "nl"), exist_ok=True)
-open(os.path.join(OUT, "nl", "index.html"), "w").write(page(NL))
+# Home pages use the v4 design (_source/home.py); privacy pages keep the v2 layout below.
+from home import render as home
+for t, d in ((AR, ""), (EN, "en"), (NL, "nl")):
+    os.makedirs(os.path.join(OUT, d), exist_ok=True) if d else None
+    open(os.path.join(OUT, d, "index.html"), "w").write(home(t, CLIENTS, LANGS, SUN, MOON))
 for t, d in ((AR, "privacy"), (EN, "en/privacy"), (NL, "nl/privacy")):
     os.makedirs(os.path.join(OUT, d), exist_ok=True)
     open(os.path.join(OUT, d, "index.html"), "w").write(page(t, privacy=True))

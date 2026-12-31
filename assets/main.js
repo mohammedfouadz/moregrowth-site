@@ -9,7 +9,7 @@
   var steps = tl ? tl.querySelectorAll('.tstep') : [];
   function onScroll() {
     var y = window.scrollY, h = doc.scrollHeight - innerHeight;
-    header.classList.toggle('scrolled', y > 20);
+    if (header) header.classList.toggle('scrolled', y > 20);
     if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
     if (tl) {
       var r = tl.getBoundingClientRect();
@@ -23,13 +23,15 @@
 
   /* mobile menu */
   var btn = document.querySelector('.menu-btn'), links = document.getElementById('nav-links');
-  btn.addEventListener('click', function () {
-    var o = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', o);
-  });
-  links.addEventListener('click', function (e) {
-    if (e.target.closest('a')) { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
-  });
+  if (btn && links) {
+    btn.addEventListener('click', function () {
+      var o = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', o);
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+    });
+  }
 
   /* split headings into words for staggered reveal */
   document.querySelectorAll('.split').forEach(function (el) {
@@ -191,6 +193,15 @@
         fetch(CRM_URL, { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, data, attr)) }).catch(function () {});
       } catch (e) {}
     }
+    // Shared sender for inline forms (home page contact form): CRM + Web3Forms. Resolves on success.
+    window.mgLead = function (data, subject) {
+      toCrm(data);
+      if (!FORM_KEY) return Promise.reject();
+      var payload = Object.assign({ access_key: FORM_KEY, subject: subject, from_name: 'moregrowth.co', replyto: data.email, botcheck: false }, data);
+      return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!(j && j.success)) throw 0; (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', interest: data.interest_key || 'both', form: 'inline' }); });
+    };
     var links = document.querySelectorAll('[data-consult]');
     if (!links.length || typeof HTMLDialogElement !== 'function') return;
     var L = {
