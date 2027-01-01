@@ -22,18 +22,13 @@
 <meta property="og:image" content="https://moregrowth.co/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@moregrowthco">
-<meta name="theme-color" content="#050b1a">
+<meta name="theme-color" content="#050d1f">
 <meta name="color-scheme" content="dark light">
-<script>(function(){try{var t=localStorage.getItem("mg-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("mg-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";d.setAttribute("data-theme",t);d.classList.add("js")})()</script>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="../assets/glass.css">
-<link rel="stylesheet" href="../assets/tracks.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="../assets/fonts/shamel-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/home.css?v=22dd71d9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"MoreGrowth Digital Solutions","alternateName":"مورجروث للحلول الرقمية","url":"https://moregrowth.co/","email":"info@moregrowth.co","logo":"https://moregrowth.co/assets/favicon.png","areaServed":"Middle East and North Africa","sameAs":["https://www.linkedin.com/company/moregrowthco","https://www.instagram.com/moregrowthco/","https://www.facebook.com/moregrowthco/","https://twitter.com/moregrowthco/","https://www.google.com/partners/agency?id=5882315022"]}</script>
 </head>
 <body>
@@ -41,164 +36,165 @@
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMZVHFF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#main">Naar de inhoud</a>
-<div class="progress" aria-hidden="true"></div>
-<div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div></div>
 
-<header class="site-header">
-  <div class="wrap">
-    <nav class="nav" aria-label="main">
-      <a class="brand" href="/nl/"><img class="logo-d" src="../assets/logo-white.png" alt="MoreGrowth" width="640" height="162"><img class="logo-l" src="../assets/logo-navy.png" alt="MoreGrowth" width="640" height="162"></a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#services">Diensten</a></li><li><a href="#approach">Aanpak</a></li><li><a href="#about">Over ons</a></li><li><a href="#contact">Contact</a></li>
-        <li class="langs-li"><details class="lang-dd"><summary aria-label="Taal: Nederlands"><svg class="i-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span>NL</span><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/" hreflang="ar" lang="ar"><span>العربية</span><b>عربي</b></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span><b>EN</b></a></li><li><a href="/nl/" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span><b>NL</b></a></li></ul></details></li>
-        <li><button class="theme-btn" type="button" aria-label="Schakel tussen licht en donker" title="Schakel tussen licht en donker"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button></li>
-        <li><a class="nav-cta" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult>Plan een gesprek</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="nav-wrap">
+  <nav class="nav" aria-label="main">
+    <a class="brand" href="/nl/" aria-label="MoreGrowth"><img class="logo-d" src="../assets/logo-white.png" alt="MoreGrowth" width="640" height="162"><img class="logo-l" src="../assets/logo-navy.png" alt="MoreGrowth" width="640" height="162"></a>
+    <ul class="nav-links" id="nav-links"><li><a href="#services">Diensten</a></li><li><a href="#work">Werk</a></li><li><a href="#about">Over ons</a></li><li><a href="#contact">Contact</a></li></ul>
+    <div class="nav-tools">
+      <details class="lang-dd"><summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span>NL</span></summary><ul><li><a href="/" hreflang="ar" lang="ar"><span>العربية</span><b>عربي</b></a></li><li><a href="/en/" hreflang="en" lang="en"><span>English</span><b>EN</b></a></li><li><a href="/nl/" hreflang="nl" lang="nl" aria-current="page"><span>Nederlands</span><b>NL</b></a></li></ul></details>
+      <button class="pill-btn icon theme-btn" type="button" aria-label="Schakel tussen licht en donker" title="Schakel tussen licht en donker"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult>Plan een gesprek</a>
+      <button class="pill-btn icon burger menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </nav>
 </header>
 
 <main id="main">
 <section class="hero">
-  <canvas id="neural" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <a class="pill" href="#services" data-reveal><b>Nieuw</b>AI-transformatie voor organisaties</a>
-      <h1 data-reveal style="--d:.08s">Wij transformeren je <span class="rotator grad" aria-live="polite"><span class="on">marketing</span><span class="">sales</span><span class="">operatie</span><span class="">klantenservice</span></span><br>met <span class="grad">AI</span></h1>
-      <p class="lead" data-reveal style="--d:.16s">MoreGrowth Digital Solutions helpt organisaties in Europa en de Arabische wereld om AI praktisch toe te passen: minder handwerk, lagere kosten en echte omzetgroei. Met jarenlange ervaring in digitale marketing en online adverteren als basis.</p>
-      <div class="btns" data-reveal style="--d:.24s">
-        <a class="btn btn-primary" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult="ai">Gratis AI-readiness check <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="#services">Bekijk onze diensten</a>
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="kicker reveal"><i></i>Google Partner sinds 2020 · Palestina · Oman</p>
+      <h1 class="reveal d1"><span class="ln">Wij transformeren je <span class="rotator" aria-live="polite"><span class="on">marketing</span><span class="">sales</span><span class="">operatie</span><span class="">klantenservice</span></span></span><span class="ln">met <span class="grad">AI</span></span></h1>
+      <p class="lead reveal d2">MoreGrowth Digital Solutions helpt organisaties in Europa en de Arabische wereld om AI praktisch toe te passen: minder handwerk, lagere kosten en echte omzetgroei. Met jarenlange ervaring in digitale marketing en online adverteren als basis.</p>
+      <div class="cta-row reveal d3">
+        <a class="btn btn-primary" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult="ai">Gratis AI-readiness check <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#work">Bekijk ons werk</a>
       </div>
-      <div class="trust" data-reveal style="--d:.32s">
-        <a href="https://www.google.com/partners/agency?id=5882315022" target="_blank" rel="noopener"><svg class="g-dot" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.6h7.1c4.2-3.8 6.6-9.5 6.6-16.3Z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.4v5.7C8 41 15.4 46 24 46Z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.4A22 22 0 0 0 2 24c0 3.5.8 6.9 2.4 9.9l7.3-5.7Z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 7 4.4 14.1l7.3 5.7c1.7-5.2 6.6-9.1 12.3-9.1Z"/></svg><span>Google Ads Partner: bekijk onze status</span></a>
+      <div class="hero-trust reveal d4">
+        <a href="https://www.google.com/partners/agency?id=5882315022" target="_blank" rel="noopener"><img src="../assets/partner-h.png" alt="Google Partner" class="partner-chip" width="117" height="40"></a>
+        <span>Tientallen klanten in <b>8 markten</b></span>
       </div>
     </div>
-    <div class="console" data-reveal="zoom" style="--d:.2s" aria-hidden="true">
-      <div class="console-in">
-        <div class="console-bar"><i></i><i></i><i></i>&nbsp; MoreGrowth AI-assistent<span><b class="live"></b>Online</span></div>
-        <div class="console-body"><div class="msg user">Welke campagnes kosten ons deze maand te veel budget?</div><div class="msg ai"><small>MoreGrowth AI-assistent</small>Ik heb 4 actieve campagnes geanalyseerd. Generieke zoekcampagne gebruikt 38% van het budget bij een laag rendement. Voorstel voor herverdeling:<div class="bars"><div class="bar"><span>Merk zoeken</span><div><i style="--w:82%"></i></div><span>82%</span></div><div class="bar"><span>Remarketing</span><div><i style="--w:64%"></i></div><span>64%</span></div><div class="bar"><span>Shopping</span><div><i style="--w:47%"></i></div><span>47%</span></div></div></div><div class="msg user">Top, schrijf 3 nieuwe Arabische advertenties</div><div class="msg ai"><small>MoreGrowth AI-assistent</small>Klaar ✓ 3 advertentievarianten geschreven en een conceptrapport naar je team gestuurd ter review.</div><div class="msg ai typing-row" style="display:none;opacity:1;transform:none;width:max-content"><span class="typing"><i></i><i></i><i></i></span></div></div>
-        <div class="console-note">Illustratief voorbeeld van een assistent die we voor je kunnen bouwen</div>
-      </div>
+    <div class="fan" id="fan" aria-hidden="true">
+      <div class="floaters"><span class="fl fl1"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.2 13.6a6 6 0 0 1 0-3.8V7.1H2.7a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.9.5 4 1.5l3-3A10 10 0 0 0 2.7 7.1l3.5 2.7C7 7.8 9.3 6 12 6z"/></svg></span><span class="fl fl2"><svg viewBox="0 0 24 24"><path fill="#0866FF" d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg></span><span class="fl fl3"><svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.3a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.4c0-1 0-2.4-1.5-2.4S12.8 13.4 12.8 14.5V19h-3v-9h2.9v1.2c.4-.8 1.4-1.5 2.9-1.5 3.1 0 3.6 2 3.6 4.7z"/></svg></span><span class="fl fl4"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></span><span class="fl fl5"><svg viewBox="0 0 24 24"><path fill="#FFFC00" stroke="#111" stroke-width=".8" d="M12 3c3 0 5 2.3 5 5.2v2.3l1.6-.4c.6 0 .8.6.3.9l-1.8 1c.6 1.6 1.9 2.9 3.4 3.4.4.2.3.7-.1.8l-1.6.4-.3 1.2-1.8-.1c-1 0-2 1.3-4.7 1.3s-3.7-1.3-4.7-1.3l-1.8.1-.3-1.2-1.6-.4c-.4-.1-.5-.6-.1-.8 1.5-.5 2.8-1.8 3.4-3.4l-1.8-1c-.5-.3-.3-.9.3-.9l1.6.4V8.2C7 5.3 9 3 12 3z"/></svg></span><span class="fl fl6"><svg viewBox="0 0 24 24"><path fill="none" stroke="#00d97a" stroke-width="1.8" stroke-linecap="round" d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3" fill="#4fd0f5"/></svg></span></div>
+      <article class="fcard" style="--i:0"><div class="mini mini-bars"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:94%"></i></div><h3>Ads</h3></article><article class="fcard" style="--i:1"><div class="mini mini-chat"><span class="b in"></span><span class="b out"></span><span class="b in s"></span></div><h3>Chat</h3></article><article class="fcard" style="--i:2"><div class="mini mini-search"><span class="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></svg></span><span class="r r1"></span><span class="r r2"></span><span class="r r3"></span></div><h3>SEO</h3></article><article class="fcard" style="--i:3"><div class="mini mini-flow"><span class="n"></span><span class="l"></span><span class="n g"></span><span class="l"></span><span class="n c"></span></div><h3>Flows</h3></article><article class="fcard" style="--i:4"><div class="mini mini-social"><span class="post"></span><span class="hearts">♥ 2.4K</span></div><h3>Social</h3></article><article class="fcard" style="--i:5"><div class="mini mini-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><circle class="p" cx="18" cy="18" r="14"/></svg><b>4.6x</b></div><h3>ROAS</h3></article>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
-<div class="clients">
-  <p data-reveal>Bedrijven en organisaties waarmee we hebben gewerkt</p>
-  <div class="marquee" data-reveal style="--d:.1s">
-    <div class="track"><div class="logo-tile"><img src="../assets/clients/unrwa.png" alt="UNRWA" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/jawwal.png" alt="Jawwal" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/lucidya.png" alt="Lucidya" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/jahez.png" alt="Jahez" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/osarh.png" alt="OSARH" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/ucasti.png" alt="UCAS Technology Incubator" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/gsg.png" alt="Gaza Sky Geeks" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/bti.png" alt="Business & Technology Incubator" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/neo.png" alt="NEO" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/necklace.png" alt="Necklace" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/gulf-co.png" alt="The Gulf Co." loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/b2bmerx.png" alt="B2Bmerx" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/gulf-store.png" alt="Gulf Store" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/one-studio.png" alt="One Studio" loading="lazy" height="56" draggable="false"></div><span aria-hidden="true" style="display:contents"><div class="logo-tile"><img src="../assets/clients/unrwa.png" alt="" data-alt="UNRWA" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/jawwal.png" alt="" data-alt="Jawwal" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/lucidya.png" alt="" data-alt="Lucidya" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/jahez.png" alt="" data-alt="Jahez" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/osarh.png" alt="" data-alt="OSARH" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/ucasti.png" alt="" data-alt="UCAS Technology Incubator" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/gsg.png" alt="" data-alt="Gaza Sky Geeks" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/bti.png" alt="" data-alt="Business & Technology Incubator" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/neo.png" alt="" data-alt="NEO" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/necklace.png" alt="" data-alt="Necklace" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/gulf-co.png" alt="" data-alt="The Gulf Co." loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/b2bmerx.png" alt="" data-alt="B2Bmerx" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/gulf-store.png" alt="" data-alt="Gulf Store" loading="lazy" height="56" draggable="false"></div><div class="logo-tile"><img src="../assets/clients/one-studio.png" alt="" data-alt="One Studio" loading="lazy" height="56" draggable="false"></div></span></div>
-  </div>
-</div>
+<section class="logos" aria-label="Bedrijven en organisaties waarmee we hebben gewerkt">
+  <p class="logos-title">Bedrijven en organisaties waarmee we hebben gewerkt</p>
+  <div class="marquee"><div class="track"><img src="../assets/clients/unrwa.png" alt="UNRWA" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/jawwal.png" alt="Jawwal" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/lucidya.png" alt="Lucidya" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/jahez.png" alt="Jahez" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/osarh.png" alt="OSARH" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/ucasti.png" alt="UCAS Technology Incubator" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/gsg.png" alt="Gaza Sky Geeks" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/bti.png" alt="Business & Technology Incubator" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/neo.png" alt="NEO" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/necklace.png" alt="Necklace" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/gulf-co.png" alt="The Gulf Co." loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/b2bmerx.png" alt="B2Bmerx" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/gulf-store.png" alt="Gulf Store" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/one-studio.png" alt="One Studio" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/unrwa.png" aria-hidden="true" alt="" data-alt="UNRWA" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/jawwal.png" aria-hidden="true" alt="" data-alt="Jawwal" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/lucidya.png" aria-hidden="true" alt="" data-alt="Lucidya" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/jahez.png" aria-hidden="true" alt="" data-alt="Jahez" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/osarh.png" aria-hidden="true" alt="" data-alt="OSARH" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/ucasti.png" aria-hidden="true" alt="" data-alt="UCAS Technology Incubator" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/gsg.png" aria-hidden="true" alt="" data-alt="Gaza Sky Geeks" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/bti.png" aria-hidden="true" alt="" data-alt="Business & Technology Incubator" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/neo.png" aria-hidden="true" alt="" data-alt="NEO" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/necklace.png" aria-hidden="true" alt="" data-alt="Necklace" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/gulf-co.png" aria-hidden="true" alt="" data-alt="The Gulf Co." loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/b2bmerx.png" aria-hidden="true" alt="" data-alt="B2Bmerx" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/gulf-store.png" aria-hidden="true" alt="" data-alt="Gulf Store" loading="lazy" width="170" height="72" draggable="false"><img src="../assets/clients/one-studio.png" aria-hidden="true" alt="" data-alt="One Studio" loading="lazy" width="170" height="72" draggable="false"></div></div>
+</section>
 
-<section id="services">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Diensten</p>
-      <h2 class="split">Twee sporen voor je groei</h2>
-      <p data-reveal>We combineren jarenlange praktijkervaring in marketing met toegepaste AI-kennis, zodat technologie jouw bedrijfsdoelen dient en niet andersom.</p>
+<section class="sec" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Diensten</span>
+      <h2>Twee sporen voor <span class="grad">je groei</span></h2>
+      <p>We combineren jarenlange praktijkervaring in marketing met toegepaste AI-kennis, zodat technologie jouw bedrijfsdoelen dient en niet andersom.</p>
     </div>
-    <div class="tk-tracks">
-      <article class="tk-panel ai" data-reveal data-tilt>
-        <div class="tk-ring" aria-hidden="true"></div><div class="tk-spot" aria-hidden="true"></div>
-        <div class="tk-top">
-          <div class="tk-orb" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></svg></div>
-          <div class="tk-meta"><span class="tk-num">Spoor 01</span><span class="tk-tag">AI-transformatie</span></div>
+    <div class="tracks">
+      <article class="track-card t-ai reveal">
+        <span class="t-no ltr">01 — AI TRANSFORMATION</span>
+        <h3>AI-transformatie</h3>
+        <p>Van idee tot implementatie: we bepalen waar AI echte waarde oplevert in jouw organisatie en bouwen het stap voor stap met je op.</p>
+        <ul class="chips"><li>Readiness scan</li><li>AI-agents</li><li>Arabische assistenten</li><li>Teamtraining</li><li>Governance</li></ul>
+        <div class="t-mock" aria-hidden="true">
+          <div class="chat-ui"><div class="msg me">Welke campagnes kosten ons het meeste budget?</div><div class="msg bot">Algemene zoekcampagne gebruikt <b>38%</b> van het budget met laag rendement. Ik stel een herverdeling voor.</div><div class="typing"><i></i><i></i><i></i></div></div>
         </div>
-        <h3>AI voor organisaties</h3>
-        <p class="tk-lead">Van idee tot implementatie: we bepalen waar AI echte waarde oplevert in jouw organisatie en bouwen het stap voor stap met je op.</p>
-        <ul class="tk-grid"><li class="tk-tile feat" style="--i:0"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg></span><div><strong>AI-readiness scan & roadmap<span class="tk-badge">Begin hier</span></strong><span>Analyse van processen en data om de kansen met het hoogste rendement en de juiste prioriteiten te vinden.</span></div></li><li class="tk-tile" style="--i:1"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span><div><strong>Workflowautomatisering & AI-agents</strong><span>Automatiseer repetitief werk in sales, klantenservice, operatie en rapportage.</span></div></li><li class="tk-tile" style="--i:2"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><strong>Meertalige AI-assistenten</strong><span>Chatbots en kennisassistenten, getraind op de content van jouw organisatie, ook in het Arabisch.</span></div></li><li class="tk-tile" style="--i:3"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg></span><div><strong>Training & AI-geletterdheid</strong><span>Praktische workshops voor management en medewerkers over veilig en verantwoord gebruik.</span></div></li><li class="tk-tile" style="--i:4"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>AI-governance & gebruiksbeleid</strong><span>Beleid voor dataprivacy en verantwoord gebruik, passend bij de omvang van je organisatie.</span></div></li></ul>
-        <a class="tk-cta" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult="ai">Vraag een AI-readiness check aan<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="t-link" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult="ai">Vraag een AI-readiness check aan <span>→</span></a>
       </article>
-      <div class="tk-bridge" aria-hidden="true">
-        <svg class="tk-flow" viewBox="0 0 40 400" preserveAspectRatio="none"><path class="rail" d="M20 0V400"/><path class="pulse up" d="M20 400V0"/><path class="pulse down" d="M20 0V400"/></svg>
-        <div class="tk-knot">+</div>
-      </div>
-      <article class="tk-panel mk" data-reveal data-tilt style="--d:.12s">
-        <div class="tk-ring" aria-hidden="true"></div><div class="tk-spot" aria-hidden="true"></div>
-        <div class="tk-top">
-          <div class="tk-orb" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6"/><path d="m5 9 5-4 4 3 5-4"/></svg></div>
-          <div class="tk-meta"><span class="tk-num">Spoor 02</span><span class="tk-tag">Digitale marketing</span></div>
+      <article class="track-card t-mk reveal d1">
+        <span class="t-no ltr">02 — DIGITAL MARKETING</span>
+        <h3>Digitale marketing</h3>
+        <p>De kerndiensten waarmee we onze reputatie hebben opgebouwd, nu versterkt met AI-tools.</p>
+        <ul class="chips"><li>Google Ads</li><li>Social ads</li><li>SEO</li><li>Content</li><li>Paginabeheer</li></ul>
+        <div class="t-mock" aria-hidden="true">
+          <div class="kpi-ui"><div class="kpi"><span>Rendement op advertentie-uitgaven</span><b>4.6x</b><span>Illustratief voorbeeld</span></div><div class="spark"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L25 44 L50 46 L75 34 L100 36 L125 24 L150 26 L175 12 L200 8"/></svg></div></div>
         </div>
-        <h3>Datagedreven marketing & groei</h3>
-        <p class="tk-lead">De kerndiensten waarmee we onze reputatie hebben opgebouwd, nu versterkt met AI-tools.</p>
-        <ul class="tk-grid"><li class="tk-tile" style="--i:0"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></span><div><strong>Google Ads-beheer<span class="tk-badge">Google Partner</span></strong><span>Zoek-, Shopping- en videocampagnes, beheerd door een gecertificeerde Google Partner.</span></div></li><li class="tk-tile" style="--i:1"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><div><strong>Social media advertising</strong><span>Meta, Snapchat, TikTok en LinkedIn.</span></div></li><li class="tk-tile" style="--i:2"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6"/><path d="m5 9 5-4 4 3 5-4"/></svg></span><div><strong>Zoekmachineoptimalisatie (SEO)</strong><span>Zichtbaarheid in zoekresultaten en in AI-antwoordmachines.</span></div></li><li class="tk-tile" style="--i:3"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></span><div><strong>Creatieve contentcreatie</strong><span>Content in het Arabisch, Engels en Nederlands voor websites, campagnes en social.</span></div></li><li class="tk-tile" style="--i:4"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><div><strong>Social media beheer</strong><span>Planning, publicatie, communitybeheer en maandelijkse rapportage.</span></div></li><li class="tk-tile" style="--i:5"><span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></span><div><strong>Marketingadvies</strong><span>Groeistrategie, e-mailmarketing en webontwikkeling.</span></div></li></ul>
-        <a class="tk-cta" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult="mk">Plan je volgende campagne<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="t-link" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult="mk">Plan je volgende campagne <span>→</span></a>
       </article>
     </div>
-    <div class="tk-meet" data-reveal>
-      <div class="tk-chip c-ai"><i></i>AI</div>
-      <div class="tk-line l1" aria-hidden="true"></div>
-      <div class="tk-core"><span class="tk-k">Waar ze samenkomen</span><strong>AI in marketing</strong><span class="tk-d">Contentproductie, campagneanalyse, targeting en personalisatie op schaal.</span></div>
-      <div class="tk-line l2" aria-hidden="true"></div>
-      <div class="tk-chip c-mk"><i></i>Marketing</div>
-    </div>
-    <p class="tk-note" data-reveal>De twee sporen versterken elkaar: AI maakt je marketing slimmer, en marketingdata maakt AI waardevoller.</p>
   </div>
 </section>
 
-<section id="approach">
-  <div class="wrap">
-    <div class="section-head center">
-      <p class="kicker">Aanpak</p>
-      <h2 class="split">Van analyse naar resultaat, in heldere stappen</h2>
+<div class="word-marquee" aria-hidden="true"><div class="wtrack"><span>AI</span><i>·</i><span class="o">MARKETING</span><i>·</i><span>GROWTH</span><i>·</i><span class="o">AUTOMATION</span><i>·</i><span>ADS</span><i>·</i><span class="o">CONTENT</span><i>·</i><span>AI</span><i>·</i><span class="o">MARKETING</span><i>·</i><span>GROWTH</span><i>·</i><span class="o">AUTOMATION</span><i>·</i><span>ADS</span><i>·</i><span class="o">CONTENT</span><i>·</i></div></div>
+
+<section class="sec sec-alt" id="about">
+  <div class="container about">
+    <div class="about-copy reveal">
+      <span class="eyebrow">Over ons</span>
+      <h2><span class="ln"><mark>6 jaar</mark> gecertificeerd Google Partner</span><span class="ln">voor echte digitale groei</span></h2>
+      <p>MoreGrowth Digital Solutions is een bureau voor digitale marketing en groei, geregistreerd in Palestina en het Sultanaat Oman. We hebben startups, middelgrote bedrijven en organisaties in meerdere Arabische markten bediend, en voegen nu een nieuw spoor toe aan onze marketingervaring: organisaties helpen AI in te zetten.</p>
+      <div class="values"><span>Integriteit</span><span>Kwaliteit</span><span>Klanttevredenheid</span><span>Continue groei</span></div>
     </div>
-    <div class="timeline"><i class="fill" aria-hidden="true"></i><div class="tstep" data-reveal style="--d:0.0s"><div class="dot">01</div><div><h3>Begrijpen</h3><p>Een verkennende sessie over je doelen, processen en huidige data.</p></div></div><div class="tstep" data-reveal style="--d:0.1s"><div class="dot">02</div><div><h3>Plannen</h3><p>Een roadmap met duidelijke prioriteiten en meetbare KPI's.</p></div></div><div class="tstep" data-reveal style="--d:0.2s"><div class="dot">03</div><div><h3>Testen</h3><p>Een snelle pilot die de waarde bewijst voordat je opschaalt.</p></div></div><div class="tstep" data-reveal style="--d:0.3s"><div class="dot">04</div><div><h3>Opschalen</h3><p>Uitrollen wat werkt, je team trainen en blijven verbeteren.</p></div></div></div>
-    <div class="sectors" data-reveal aria-label="Voor wie we werken"><span>MKB</span><span>E-commerce</span><span>Overheidsinstanties</span><span>Onderwijs & training</span><span>Mobiele apps</span><span>Startups</span></div>
+    <div class="stats"><div class="stat reveal d0"><b data-count="2020">2020</b><span>Google Partner sinds</span></div><div class="stat reveal d1"><b>+<em data-count="8">8</em></b><span>markten bediend</span></div><div class="stat reveal d2"><b>+<em data-count="500">500</em></b><span>deelnemers aan onze maatschappelijke programma's</span></div><div class="stat reveal d3"><b data-count="2">2</b><span>landen waar we geregistreerd zijn: Palestina en Oman</span></div></div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Waarom MoreGrowth</p>
-      <h2 class="split">Een partner die de markt kent en resultaten meet</h2>
+<section class="sec" id="work">
+  <div class="container">
+    <div class="sec-head row reveal">
+      <div><span class="eyebrow">Succesverhalen</span><h2>Resultaten waar we <span class="grad">trots op zijn</span></h2></div>
+      <div class="car-nav"><button class="pill-btn icon" type="button" data-car="prev" aria-label="Vorige"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="pill-btn icon" type="button" data-car="next" aria-label="Volgende"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
-    <div class="why"><article class="card" data-reveal style="--d:0.0s"><div class="big grad">G</div><h3>Gecertificeerde Google Partner</h3><p>Officieel erkend voor het beheren van Google Ads volgens de prestatienormen van Google.</p></article><article class="card" data-reveal style="--d:0.1s"><div class="big grad">↗</div><h3>Meetbare resultaten</h3><p>Elk traject start met heldere KPI's en transparante, regelmatige rapportage.</p></article><article class="card" data-reveal style="--d:0.2s"><div class="big grad">Aa</div><h3>Meertalig</h3><p>Content en AI-tools die de taal en cultuur van je doelgroep begrijpen, van Arabisch tot Nederlands.</p></article></div>
+    <div class="cases" id="cases"><article class="case reveal d0"><span class="tag">E-commerce</span><h3>Modewinkel in de Golf</h3><p>Google Shopping- en Meta-campagnes opnieuw opgezet met volledige conversietracking.</p><div class="metrics"><div><b>3.8x</b><span>Rendement op advertenties</span></div><div><b>−42%</b><span>Kosten per bestelling</span></div></div><div class="case-foot"><span>Google Ads</span><span>Meta</span><span>GA4</span></div></article><article class="case reveal d1"><span class="tag">Onderwijs & training</span><h3>Arabisch trainingsplatform</h3><p>Een AI-assistent beantwoordt inschrijfvragen in het Arabisch en geeft warme leads door aan het team.</p><div class="metrics"><div><b>70%</b><span>Vragen automatisch beantwoord</span></div><div><b>+2.1x</b><span>Inschrijfaanvragen</span></div></div><div class="case-foot"><span>Arabische assistent</span><span>WhatsApp</span><span>CRM</span></div></article><article class="case reveal d2"><span class="tag">B2B-diensten</span><h3>Techbedrijf</h3><p>SEO- en contentstrategie in het Arabisch en Engels, met zichtbaarheid in AI-antwoordmachines.</p><div class="metrics"><div><b>+185%</b><span>Organische bezoeken</span></div><div><b>34</b><span>Zoekwoorden op pagina één</span></div></div><div class="case-foot"><span>SEO</span><span>Content</span><span>GEO</span></div></article><article class="case reveal d3"><span class="tag">Publieke sector</span><h3>Dienstverlenende organisatie</h3><p>Maandrapportages geautomatiseerd en 40 medewerkers getraind in veilig gebruik van AI-tools.</p><div class="metrics"><div><b>120</b><span>Uur bespaard per maand</span></div><div><b>40</b><span>Medewerkers getraind</span></div></div><div class="case-foot"><span>Automatisering</span><span>Training</span><span>Governance</span></div></article></div>
+    <p class="cases-note">Illustratieve voorbeelden van de resultaten waar we naartoe werken.</p>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap story">
-    <div>
-      <p class="kicker">Over ons</p>
-      <h2 class="split">Ons verhaal</h2>
-      <p data-reveal>MoreGrowth Digital Solutions is een bureau voor digitale marketing en groei, met specialisten in online adverteren, content en SEO. In de afgelopen jaren hebben we startups en middelgrote bedrijven in meerdere Arabische markten bediend.</p>
-      <p data-reveal>In 2023 verloren we ons kantoor en onze lopende projecten in Gaza door de oorlog. We zijn terug, vastberadener dan ooit en met een nieuwe focus: organisaties helpen groeien met AI en digitale marketing. Het bedrijf is geregistreerd in Palestina en het Sultanaat Oman en werkt op afstand met klanten in de regio en daarbuiten.</p>
-      <div class="values"><div data-reveal style="--d:0.00s"><strong>Integriteit</strong><span>Volledige transparantie in alles wat we doen.</span></div><div data-reveal style="--d:0.07s"><strong>Kwaliteit</strong><span>Toegewijd aan normen en deadlines.</span></div><div data-reveal style="--d:0.14s"><strong>Klanttevredenheid</strong><span>We streven ernaar verwachtingen te overtreffen.</span></div><div data-reveal style="--d:0.21s"><strong>Continue groei</strong><span>We leren en ontwikkelen mee met technologie.</span></div></div>
-    </div>
-    <blockquote class="quote" data-reveal="zoom">Onze visie: voorop lopen in innovatie en gelijke tred houden met de snelle ontwikkeling van digitale marketing en AI in al zijn moderne vormen.</blockquote>
+<section class="sec sec-alt tint-sky" id="sectors">
+  <div class="container">
+    <div class="sec-head center reveal"><span class="eyebrow">Sectoren</span><h2>Ervaring in <span class="grad">veel sectoren</span></h2><p>We begrijpen wat elke sector uniek maakt en bouwen een strategie die past bij de doelgroep en doelen.</p></div>
+    <div class="sectors"><a class="sector reveal d0" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><h3>MKB</h3><p>Groei met slimme budgetten en helder rendement.</p><span class="more">Bespreek je project →</span></a><a class="sector reveal d1" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2M9 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1"/></svg></span><h3>E-commerce</h3><p>Shoppingcampagnes en nauwkeurige conversietracking.</p><span class="more">Bespreek je project →</span></a><a class="sector reveal d2" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg></span><h3>Overheidsinstanties</h3><p>Veilige, verantwoorde digitale transformatie.</p><span class="more">Bespreek je project →</span></a><a class="sector reveal d0" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Onderwijs & training</h3><p>Studentenwerving en slimme inschrijfassistenten.</p><span class="more">Bespreek je project →</span></a><a class="sector reveal d1" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Mobiele apps</h3><p>Installcampagnes en blijvende betrokkenheid.</p><span class="more">Bespreek je project →</span></a><a class="sector reveal d2" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c2-6 6-10 14-14-1 8-5 12-11 14M5 19l4-4"/></svg></span><h3>Startups</h3><p>Snelle lanceringen en gemeten groei-experimenten.</p><span class="more">Bespreek je project →</span></a></div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="cta" data-reveal="zoom">
-      <div class="cta-in">
-        <div>
-          <h2 class="split">Laten we praten over jouw groei</h2>
-          <p>Plan een gratis gesprek van 30 minuten om de AI-gereedheid van je organisatie te beoordelen of de prestaties van je marketingcampagnes door te lichten.</p>
-          <a class="btn btn-primary" href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co" data-consult>Plan een gesprek <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <ul class="contact-list">
-          <li><a href="mailto:info@moregrowth.co?subject=Aanvraag%20gesprek%20via%20moregrowth.co"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.2 7 12 11.5 18.8 7H5.2Z"/></svg><span class="ltr">info@moregrowth.co</span></a></li>
-          <li><a href="https://www.linkedin.com/company/moregrowthco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg><span>LinkedIn</span></a></li><li><a href="https://www.instagram.com/moregrowthco/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0 4.68a5.12 5.12 0 1 0 0 10.24 5.12 5.12 0 0 0 0-10.24Zm0 8.45a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66Zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg><span>Instagram</span></a></li>
-        </ul>
-      </div>
+<section class="sec">
+  <div class="container why">
+    <div class="why-badge reveal">
+      <img src="../assets/partner.svg" alt="Google Partner" width="150" height="144">
+      <p>Officieel erkend voor het beheren van Google Ads volgens de prestatienormen van Google.</p>
+      <a href="https://www.google.com/partners/agency?id=5882315022" target="_blank" rel="noopener">Bekijk onze status ↗</a>
     </div>
+    <div class="why-list">
+      <div class="sec-head reveal"><span class="eyebrow">Waarom MoreGrowth</span><h2>Een partner die de Arabische markt kent <span class="grad">en resultaten meet</span></h2></div>
+      <div class="why-grid"><div class="why-item reveal d0"><h3>Meetbare resultaten</h3><p>Elk traject start met heldere KPI's en transparante, regelmatige rapportage.</p></div><div class="why-item reveal d1"><h3>Meertalig</h3><p>Content en AI-tools die de taal en cultuur van je doelgroep begrijpen.</p></div><div class="why-item reveal d2"><h3>Twee sporen, één team</h3><p>Marketing en AI die samenwerken in plaats van twee losse bureaus.</p></div><div class="why-item reveal d3"><h3>Eerst een pilot</h3><p>We bewijzen de waarde met een kleine pilot vóór een grote verplichting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="contact">
+  <div class="container contact">
+    <div class="contact-copy reveal">
+      <span class="eyebrow">Start een project</span>
+      <h2>Laten we praten over<br>je <mark>groei</mark></h2>
+      <p>Plan een gratis gesprek van 30 minuten om de AI-gereedheid van je organisatie te beoordelen of de prestaties van je marketingcampagnes door te lichten.</p>
+      <ul class="c-list">
+        <li><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.2 7 12 11.5 18.8 7H5.2Z"/></svg></span><a class="ltr" href="mailto:info@moregrowth.co">info@moregrowth.co</a></li>
+        <li><span class="s-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Palestina · Sultanaat Oman · Op afstand</li>
+      </ul>
+    </div>
+    <form class="form-card reveal d1" id="contactForm" novalidate data-req="Vul de verplichte velden in" data-err="Versturen mislukt. Probeer opnieuw of mail naar info@moregrowth.co" data-sending="Versturen…" data-subject="Aanvraag via het formulier op de homepage">
+      <div class="f-row"><label>Naam *<input name="name" autocomplete="name" required placeholder="Je volledige naam"></label><label>Bedrijf *<input name="company" autocomplete="organization" required placeholder="Bedrijfsnaam"></label></div>
+      <div class="f-row"><label>Zakelijk e-mailadres *<input name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" required placeholder="name@company.com"></label><label>Telefoon of WhatsApp<input name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+31 …"></label></div>
+      <fieldset class="seg"><legend>Waar heb je hulp bij nodig?</legend><label><input type="radio" name="need" value="ai"><span>AI</span></label><label><input type="radio" name="need" value="mk"><span>Digitale marketing</span></label><label><input type="radio" name="need" value="both" checked><span>Beide</span></label></fieldset>
+      <label>Projectdetails<textarea name="message" rows="3" placeholder="Vertel kort over je doel"></textarea></label>
+      <input type="checkbox" name="botcheck" class="c-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="f-err" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Verstuur aanvraag <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="ok" role="status" hidden>Aanvraag ontvangen ✓ We reageren binnen één werkdag.</p>
+    </form>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <img class="logo-d" src="../assets/logo-white.png" alt="MoreGrowth" width="640" height="162" loading="lazy"><img class="logo-l" src="../assets/logo-navy.png" alt="MoreGrowth" width="640" height="162" loading="lazy">
-    <div class="socials"><a href="https://www.linkedin.com/company/moregrowthco" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a><a href="https://www.instagram.com/moregrowthco/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0 4.68a5.12 5.12 0 1 0 0 10.24 5.12 5.12 0 0 0 0-10.24Zm0 8.45a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66Zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a><a href="https://www.facebook.com/moregrowthco/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63a21 21 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.89v2.17H7.92v2.94h2.54V21h3.04Z"/></svg></a><a href="https://twitter.com/moregrowthco/" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"/></svg></a></div>
-    <div class="foot-meta"><a class="foot-link" href="/nl/privacy/">Privacy & verantwoorde AI</a><span>© <span id="y">2026</span> MoreGrowth Digital Solutions. Alle rechten voorbehouden.</span></div>
+<footer class="foot">
+  <div class="container">
+    <div class="foot-grid">
+      <div><img class="logo-d" src="../assets/logo-white.png" alt="MoreGrowth" width="134" height="34" loading="lazy"><img class="logo-l" src="../assets/logo-navy.png" alt="MoreGrowth" width="134" height="34" loading="lazy"><p>Digitale marketing en AI-transformatie. Gecertificeerd Google Partner.</p></div>
+      <div><h4>Diensten</h4><a href="#services">AI voor organisaties</a><a href="#services">Google- en social ads</a><a href="#services">SEO & content</a></div>
+      <div><h4>Bedrijf</h4><a href="#about">Over ons</a><a href="#work">Werk</a><a href="#contact">Contact</a><a href="/nl/privacy/">Privacy & verantwoorde AI</a></div>
+      <div><h4>Volg ons</h4><div class="socials"><a href="https://www.linkedin.com/company/moregrowthco" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a><a href="https://www.instagram.com/moregrowthco/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0 4.68a5.12 5.12 0 1 0 0 10.24 5.12 5.12 0 0 0 0-10.24Zm0 8.45a3.33 3.33 0 1 1 0-6.66 3.33 3.33 0 0 1 0 6.66Zm5.34-9.87a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a><a href="https://www.facebook.com/moregrowthco/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63a21 21 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.89v2.17H7.92v2.94h2.54V21h3.04Z"/></svg></a><a href="https://twitter.com/moregrowthco/" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"/></svg></a></div><span class="handle">@moregrowthco</span></div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="y">2026</span> MoreGrowth Digital Solutions. Alle rechten voorbehouden.</span><span class="ltr">moregrowth.co</span></div>
   </div>
 </footer>
-<script src="../assets/main.js" defer></script>
+<script src="../assets/main.js?v=15e02841" defer></script>
+<script src="../assets/home.js?v=020b6e8d" defer></script>
 </body>
 </html>
